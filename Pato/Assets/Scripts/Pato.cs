@@ -21,6 +21,17 @@ public class Pato : MonoBehaviour, IDisparable
     {
         this.datos = datos;
         cam = Camera.main;
+        AplicarCapa();
+    }
+
+    // Sorting Layer y orden de dibujado definidos en el nivel (afecta a todos los sprites del pato).
+    private void AplicarCapa()
+    {
+        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
+        {
+            if (!string.IsNullOrEmpty(datos.capaSorting)) sr.sortingLayerName = datos.capaSorting;
+            sr.sortingOrder += datos.ordenEnCapa;
+        }
     }
 
     private void Update()

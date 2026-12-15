@@ -18,6 +18,10 @@ public class EventoSpawn
     public float velocidad = 1.5f;       // Velocidad del patrón
     public float tiempoEnPantalla = 4f;  // Cuánto se mueve antes de bajar
 
+    [Header("Capa de dibujado")]
+    public string capaSorting = "";      // Sorting Layer. Vacío = la que tenga el prefab
+    public int ordenEnCapa = 0;          // Se suma al orden del prefab (mayor = más delante)
+
     public EventoSpawn Clonar() => (EventoSpawn)MemberwiseClone();
 }
 
@@ -25,7 +29,8 @@ public class EventoSpawn
 [CreateAssetMenu(fileName = "Nivel", menuName = "Feria/Nivel")]
 public class NivelData : ScriptableObject
 {
-    public float duracion = 30f;
+    public float duracion = 5f;          // Duración base del nivel (las mejoras de tiempo se suman)
+    public int patosIniciales = 1;       // Cuántos patos de la lista aparecen al inicio (los primeros por orden)
     public bool repetir = false; // Si true, los eventos se repiten en bucle hasta que acabe el tiempo
     public List<EventoSpawn> eventos = new List<EventoSpawn>();
 }
@@ -45,7 +50,7 @@ public static class Patrones
         switch (e.patron)
         {
             case PatronMovimiento.Horizontal: x += ax * Mathf.Sin(w); break;
-            case PatronMovimiento.Vertical:   y += ay * Mathf.Sin(w); break;
+            case PatronMovimiento.Vertical: y += ay * Mathf.Sin(w); break;
             case PatronMovimiento.Circular:
                 x += ax * Mathf.Sin(w);
                 y += ay * (Mathf.Cos(w) - 1f);

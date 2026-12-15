@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7df90c9cf1ab74b449a6147d0c66dc8a, type: 3}
   m_Name: Nivel01
   m_EditorClassIdentifier: 
-  duracion: 30
-  repetir: 1
+  duracion: 5
+  patosIniciales: 1
+  repetir: 0
   eventos:
   - tiempo: 0
     prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
@@ -23,3 +24,15 @@ MonoBehaviour:
     amplitud: 0.388
     velocidad: 1.85
     tiempoEnPantalla: 4
+    capaSorting: 
+    ordenEnCapa: -2
+  - tiempo: 0
+    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+    posX: 0.34199727
+    altura: 0.5634595
+    patron: 2
+    amplitud: 0.2
+    velocidad: 1.5
+    tiempoEnPantalla: 4
+    capaSorting: 
+    ordenEnCapa: -2

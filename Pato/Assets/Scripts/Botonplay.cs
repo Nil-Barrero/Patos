@@ -16,6 +16,7 @@ public class BotonPlay : MonoBehaviour, IDisparable
 
     private void Update()
     {
+        if (TiempoRonda.Instancia == null) return;
         bool visible = !TiempoRonda.Instancia.Activa;
         col.enabled = visible;
         foreach (SpriteRenderer s in visuales) s.enabled = visible;
@@ -23,7 +24,7 @@ public class BotonPlay : MonoBehaviour, IDisparable
 
     public void RecibirDisparo()
     {
-        if (TiempoRonda.Instancia.Activa) return;
+        if (TiempoRonda.Instancia == null || TiempoRonda.Instancia.Activa) return;
         TiempoRonda.Instancia.IniciarRonda();
     }
 }

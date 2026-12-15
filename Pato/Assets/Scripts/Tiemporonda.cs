@@ -1,16 +1,15 @@
 using System;
 using UnityEngine;
 
-// 4t: Tiempo. Cuenta atrás de la ronda. La duración sale del nivel asignado.
+// 4t: Tiempo. Cuenta atrás de la ronda.
+// Duración = duración del nivel + segundos comprados en Mejoras.
 public class TiempoRonda : MonoBehaviour
 {
     public static TiempoRonda Instancia { get; private set; }
 
     [SerializeField] private NivelData nivel;
-    [SerializeField] private float duracionPorDefecto = 30f; // Si no hay nivel asignado
+    [SerializeField] private float duracionPorDefecto = 5f; // Si no hay nivel asignado
     [SerializeField] private bool iniciarAlComenzar = false;
-
-    private float duracionExtra; // Tiempo comprado con los incrementales
 
     public NivelData Nivel => nivel;
     public float Restante { get; private set; }
@@ -23,6 +22,7 @@ public class TiempoRonda : MonoBehaviour
     {
         if (Instancia != null && Instancia != this) { Destroy(gameObject); return; }
         Instancia = this;
+        Mejoras.Instancia.RegistrarNivel(nivel);
     }
 
     private void Start()
@@ -45,7 +45,7 @@ public class TiempoRonda : MonoBehaviour
     public void IniciarRonda()
     {
         float baseNivel = nivel != null ? nivel.duracion : duracionPorDefecto;
-        Restante = baseNivel + duracionExtra;
+        Restante = baseNivel + Mejoras.Instancia.SegundosExtra;
         Activa = true;
         Puntuacion.Instancia.Reiniciar();
         AlIniciar?.Invoke();
@@ -58,7 +58,9 @@ public class TiempoRonda : MonoBehaviour
         AlAcabar?.Invoke();
     }
 
-    public void CambiarNivel(NivelData nuevo) => nivel = nuevo;
-
-    public void AumentarDuracion(float segundos) => duracionExtra += segundos;
+    public void CambiarNivel(NivelData nuevo)
+    {
+        nivel = nuevo;
+        Mejoras.Instancia.RegistrarNivel(nivel);
+    }
 }

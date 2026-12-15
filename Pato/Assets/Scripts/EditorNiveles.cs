@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,6 +16,15 @@ public class EditorNiveles : EditorWindow
 
     [MenuItem("Herramientas/Editor de Niveles")]
     public static void Abrir() => GetWindow<EditorNiveles>("Editor de Niveles");
+
+    private void OnDisable()
+    {
+        if (nivel != null)
+        {
+            EditorUtility.SetDirty(nivel);
+            AssetDatabase.SaveAssets();
+        }
+    }
 
     private void OnGUI()
     {
@@ -36,6 +46,7 @@ public class EditorNiveles : EditorWindow
 
         EditorGUILayout.Space();
         nivel.duracion = Mathf.Max(1f, EditorGUILayout.FloatField("Duración del nivel (s)", nivel.duracion));
+        nivel.patosIniciales = Mathf.Max(1, EditorGUILayout.IntField("Patos al inicio", nivel.patosIniciales));
         nivel.repetir = EditorGUILayout.Toggle("Repetir eventos en bucle", nivel.repetir);
 
         EditorGUILayout.Space();
@@ -48,6 +59,7 @@ public class EditorNiveles : EditorWindow
         EditorGUILayout.EndScrollView();
         if (EditorGUI.EndChangeCheck())
         {
+            OrdenarManteniendoSeleccion();
             EditorUtility.SetDirty(nivel);
             Repaint();
         }
@@ -199,10 +211,10 @@ public class EditorNiveles : EditorWindow
             seleccionado = -1;
         }
         EditorGUI.EndDisabledGroup();
-        if (GUILayout.Button("Ordenar por tiempo"))
+        if (GUILayout.Button("Guardar nivel"))
         {
-            nivel.eventos.Sort((a, b) => a.tiempo.CompareTo(b.tiempo));
-            seleccionado = -1;
+            EditorUtility.SetDirty(nivel);
+            AssetDatabase.SaveAssets();
         }
         EditorGUILayout.EndHorizontal();
     }
@@ -218,11 +230,16 @@ public class EditorNiveles : EditorWindow
             EventoSpawn e = nivel.eventos[i];
             string nombre = e.prefab != null ? e.prefab.name : "(sin prefab)";
             GUI.backgroundColor = i == seleccionado ? new Color(0.5f, 0.8f, 1f) : fondo;
-            if (GUILayout.Button(i + ".  " + e.tiempo.ToString("0.0") + "s   " + nombre + "   " + e.patron, EditorStyles.miniButtonLeft))
+            string estado = i < nivel.patosIniciales ? "" : "   [se desbloquea con mejora]";
+            if (GUILayout.Button((i + 1) + ".  " + e.tiempo.ToString("0.0") + "s   " + nombre + "   " + e.patron + estado, EditorStyles.miniButtonLeft))
                 seleccionado = i;
         }
         GUI.backgroundColor = fondo;
         EditorGUILayout.EndScrollView();
+
+        if (nivel.eventos.Any(x => x.tiempo >= nivel.duracion))
+            EditorGUILayout.HelpBox("Hay patos que aparecen después de los " + nivel.duracion.ToString("0.#") +
+                " s del nivel. Solo se verán si el jugador compra tiempo extra.", MessageType.Info);
     }
 
     // ---------- Propiedades del pato seleccionado ----------
@@ -241,9 +258,33 @@ public class EditorNiveles : EditorWindow
         e.amplitud = EditorGUILayout.Slider("Amplitud", e.amplitud, 0f, 0.5f);
         e.velocidad = EditorGUILayout.Slider("Velocidad del patrón", e.velocidad, 0.1f, 6f);
         e.tiempoEnPantalla = EditorGUILayout.Slider("Tiempo en pantalla (s)", e.tiempoEnPantalla, 0.5f, 30f);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Capa de dibujado", EditorStyles.boldLabel);
+        List<string> capas = new List<string> { "(la del prefab)" };
+        foreach (SortingLayer l in SortingLayer.layers) capas.Add(l.name);
+        int idx = Mathf.Max(0, capas.IndexOf(e.capaSorting));
+        idx = EditorGUILayout.Popup("Sorting Layer", idx, capas.ToArray());
+        e.capaSorting = idx == 0 ? "" : capas[idx];
+        e.ordenEnCapa = EditorGUILayout.IntField("Orden en la capa", e.ordenEnCapa);
     }
 
     // ---------- Utilidades ----------
+    // La lista siempre queda ordenada por tiempo: el orden de la lista es el orden de aparición.
+    private void OrdenarManteniendoSeleccion()
+    {
+        bool ordenado = true;
+        for (int i = 1; i < nivel.eventos.Count; i++)
+            if (nivel.eventos[i].tiempo < nivel.eventos[i - 1].tiempo) { ordenado = false; break; }
+        if (ordenado) return;
+
+        EventoSpawn sel = seleccionado >= 0 ? nivel.eventos[seleccionado] : null;
+        List<EventoSpawn> orden = nivel.eventos.OrderBy(e => e.tiempo).ToList(); // Orden estable
+        nivel.eventos.Clear();
+        nivel.eventos.AddRange(orden);
+        seleccionado = sel != null ? nivel.eventos.IndexOf(sel) : -1;
+    }
+
     private void CrearNivel()
     {
         string ruta = EditorUtility.SaveFilePanelInProject("Nuevo nivel", "Nivel01", "asset", "Dónde guardar el nivel");

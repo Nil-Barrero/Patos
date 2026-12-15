@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Collider2D))]
 public class BotonCambiarEscena : MonoBehaviour, IDisparable
 {
-    [SerializeField] private string nombreEscena;
+    [SerializeField] public string nombreEscena;
     [SerializeField] private bool bloquearDuranteRonda = true;
 
     public void RecibirDisparo()
