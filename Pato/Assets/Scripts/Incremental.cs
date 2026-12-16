@@ -30,7 +30,7 @@ public class Incremental : MonoBehaviour, IDisparable
     private string Id => accion.ToString(); // Las compras se guardan por acción en Mejoras (persisten entre escenas)
 
     public int CosteActual =>
-        Mathf.RoundToInt(costeBase * Mathf.Pow(multiplicadorCoste, Mejoras.Instancia.ObtenerCompras(Id)));
+        Mathf.RoundToInt(costeBase + (multiplicadorCoste * Mejoras.Instancia.ObtenerCompras(Id)));
 
     private void Start()
     {
