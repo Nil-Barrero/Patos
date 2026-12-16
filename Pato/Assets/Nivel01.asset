@@ -16,23 +16,83 @@ MonoBehaviour:
   patosIniciales: 1
   repetir: 0
   eventos:
-  - tiempo: 0
+  - tiempo: 0.3
+    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+    posX: 0.34473327
+    altura: 0.45645237
+    patron: 2
+    amplitud: 0.1794
+    velocidad: 2
+    tiempoEnPantalla: 4
+    capaSorting: 
+    ordenEnCapa: -1
+  - tiempo: 0.3
+    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+    posX: 0.7084
+    altura: 0.45645237
+    patron: 2
+    amplitud: 0.1794
+    velocidad: 2
+    tiempoEnPantalla: 4
+    capaSorting: 
+    ordenEnCapa: -1
+  - tiempo: 1
     prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
     posX: 0.5017182
     altura: 0.56013745
     patron: 1
     amplitud: 0.388
-    velocidad: 1.85
+    velocidad: 2
     tiempoEnPantalla: 4
     capaSorting: 
-    ordenEnCapa: -2
-  - tiempo: 0
+    ordenEnCapa: -1
+  - tiempo: 2
     prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.34199727
-    altura: 0.5634595
-    patron: 2
-    amplitud: 0.2
-    velocidad: 1.5
-    tiempoEnPantalla: 4
+    posX: 0.5017182
+    altura: 0.5
+    patron: 3
+    amplitud: 0.4
+    velocidad: 4
+    tiempoEnPantalla: 20
     capaSorting: 
-    ordenEnCapa: -2
+    ordenEnCapa: 0
+  - tiempo: 3
+    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+    posX: 0.6316
+    altura: 0.5014
+    patron: 5
+    amplitud: 0.147
+    velocidad: 3
+    tiempoEnPantalla: 6
+    capaSorting: 
+    ordenEnCapa: -1
+  - tiempo: 3
+    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+    posX: 0.4064
+    altura: 0.5014
+    patron: 5
+    amplitud: 0.147
+    velocidad: 3
+    tiempoEnPantalla: 6
+    capaSorting: 
+    ordenEnCapa: -1
+  - tiempo: 4.2
+    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+    posX: 0.4409
+    altura: 0.4283
+    patron: 6
+    amplitud: 0.147
+    velocidad: 3
+    tiempoEnPantalla: 6
+    capaSorting: 
+    ordenEnCapa: -1
+  - tiempo: 4.2
+    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+    posX: 0.5945
+    altura: 0.4283
+    patron: 6
+    amplitud: 0.147
+    velocidad: 3
+    tiempoEnPantalla: 6
+    capaSorting: 
+    ordenEnCapa: -1

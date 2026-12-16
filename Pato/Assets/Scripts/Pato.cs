@@ -38,6 +38,10 @@ public class Pato : MonoBehaviour, IDisparable
     {
         if (datos == null) return;
 
+        // Si se acaba el tiempo de la ronda, el pato baja sin esperar a terminar su patrón.
+        if (estado != Estado.Bajando && TiempoRonda.Instancia != null && !TiempoRonda.Instancia.Activa)
+            estado = Estado.Bajando;
+
         switch (estado)
         {
             case Estado.Subiendo:

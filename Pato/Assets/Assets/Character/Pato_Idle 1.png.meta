@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b1bb397e3a703e648989d52d15cf30df
+guid: ce4fbbb810c9d454a848d4ffc9cad0ff
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2951096720689946242
-    second: Pato_Loco_0
+      213: -3223132240453028108
+    second: Pato_Idle 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Pato_Loco_0
+      name: Pato_Idle 1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 2480
-        height: 3508
+        x: 460
+        y: 544
+        width: 1612
+        height: 2451
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e71a4790b299b07d0800000000000000
-      internalID: -2951096720689946242
+      spriteID: 4f630bfdd422543d0800000000000000
+      internalID: -3223132240453028108
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Pato_Loco_0: -2951096720689946242
+      Pato_Idle 1_0: -3223132240453028108
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

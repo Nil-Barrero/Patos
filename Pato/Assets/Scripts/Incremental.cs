@@ -63,7 +63,7 @@ public class Incremental : MonoBehaviour, IDisparable
                 Mejoras.Instancia.SumarSegundos(segundosPorMejora);
                 break;
             case Accion.MasDineroPorPunto:
-                Puntuacion.Instancia.MejorarConversion(0.1f);
+                Puntuacion.Instancia.MejorarConversion(1f);
                 break;
             case Accion.MasPatosNivel:
                 Mejoras.Instancia.SumarPatos(patosPorMejora);
