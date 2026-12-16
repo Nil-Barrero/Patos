@@ -45,7 +45,18 @@ public class Mejoras : MonoBehaviour
     }
 
     // Duración del nivel en segundos, contando las mejoras de tiempo.
-    public float DuracionTotal => (NivelActual != null ? NivelActual.duracion : 5f) + SegundosExtra;
+    public float DuracionTotal
+    {
+        get
+        {
+            float d = NivelData.DuracionInicial + SegundosExtra;
+            if (NivelActual != null) d = Mathf.Min(d, NivelActual.duracion); // Tope: duración máxima del nivel
+            return d;
+        }
+    }
+
+    // True si ya no se puede subir más el tiempo de este nivel.
+    public bool TiempoAlMaximo => NivelActual != null && DuracionTotal >= NivelActual.duracion;
 
     private void Awake()
     {

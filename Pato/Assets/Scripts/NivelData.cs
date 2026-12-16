@@ -29,9 +29,12 @@ public class EventoSpawn
 [CreateAssetMenu(fileName = "Nivel", menuName = "Feria/Nivel")]
 public class NivelData : ScriptableObject
 {
-    public float duracion = 5f;          // Duración base del nivel (las mejoras de tiempo se suman)
+    // Duración MÁXIMA del nivel. Todos los niveles empiezan con DuracionInicial y las mejoras
+    // de tiempo la van subiendo hasta este límite.
+    public const float DuracionInicial = 5f;
+    public float duracion = 60f;
     public int patosIniciales = 1;       // Cuántos patos de la lista aparecen al inicio (los primeros por orden)
-    public bool repetir = false; // Si true, los eventos se repiten en bucle hasta que acabe el tiempo
+    public bool repetir = false;         // Repite los patos en bucle (en ese caso no sale el personaje final)
     public List<EventoSpawn> eventos = new List<EventoSpawn>();
 }
 

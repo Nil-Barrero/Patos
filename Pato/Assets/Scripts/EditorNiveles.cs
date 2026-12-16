@@ -45,9 +45,11 @@ public class EditorNiveles : EditorWindow
         scrollGeneral = EditorGUILayout.BeginScrollView(scrollGeneral);
 
         EditorGUILayout.Space();
-        nivel.duracion = Mathf.Max(1f, EditorGUILayout.FloatField("Duración del nivel (s)", nivel.duracion));
+        nivel.duracion = Mathf.Max(1f, EditorGUILayout.FloatField("Duración máxima (s)", nivel.duracion));
+        EditorGUILayout.HelpBox("Todos los niveles empiezan con " + NivelData.DuracionInicial.ToString("0.#") +
+            " s. Esta es la duración máxima a la que se puede llegar con mejoras.", MessageType.None);
         nivel.patosIniciales = Mathf.Max(1, EditorGUILayout.IntField("Patos al inicio", nivel.patosIniciales));
-        nivel.repetir = EditorGUILayout.Toggle("Repetir eventos en bucle", nivel.repetir);
+        nivel.repetir = EditorGUILayout.Toggle("Repetir patos en bucle (sin personaje final)", nivel.repetir);
 
         EditorGUILayout.Space();
         DibujarVistaPrevia();
@@ -238,8 +240,11 @@ public class EditorNiveles : EditorWindow
         EditorGUILayout.EndScrollView();
 
         if (nivel.eventos.Any(x => x.tiempo >= nivel.duracion))
-            EditorGUILayout.HelpBox("Hay patos que aparecen después de los " + nivel.duracion.ToString("0.#") +
-                " s del nivel. Solo se verán si el jugador compra tiempo extra.", MessageType.Info);
+            EditorGUILayout.HelpBox("Hay patos que aparecen a partir de la duración máxima (" + nivel.duracion.ToString("0.#") +
+                " s): nunca se verán.", MessageType.Warning);
+        else if (nivel.eventos.Any(x => x.tiempo >= NivelData.DuracionInicial))
+            EditorGUILayout.HelpBox("Hay patos que solo se verán tras comprar tiempo extra (el nivel empieza con " +
+                NivelData.DuracionInicial.ToString("0.#") + " s).", MessageType.Info);
     }
 
     // ---------- Propiedades del pato seleccionado ----------

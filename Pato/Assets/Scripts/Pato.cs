@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // 2n: Patos. Aparecen por abajo, suben, siguen su patrón de movimiento, bajan y se destruyen.
@@ -15,11 +16,16 @@ public class Pato : MonoBehaviour, IDisparable
     private Camera cam;
     private float t;
     private bool disparado;
+    private Action alBajar;   // Deja de ser objetivo: lo han disparado o se le ha acabado el tiempo
+    private Action alSalir;   // Ha salido de pantalla
+    private bool avisoBajada;
 
     // Lo llama el spawner justo después de instanciar.
-    public void Inicializar(EventoSpawn datos)
+    public void Inicializar(EventoSpawn datos, Action alBajar = null, Action alSalir = null)
     {
         this.datos = datos;
+        this.alBajar = alBajar;
+        this.alSalir = alSalir;
         cam = Camera.main;
         AplicarCapa();
     }
@@ -58,12 +64,16 @@ public class Pato : MonoBehaviour, IDisparable
                 Vector2 vp = Patrones.Evaluar(datos, t, cam.aspect);
                 Vector3 mundo = cam.ViewportToWorldPoint(new Vector3(vp.x, vp.y, 0f));
                 transform.position = new Vector3(mundo.x, mundo.y, transform.position.z);
-                if (t >= datos.tiempoEnPantalla) estado = Estado.Bajando;
+                if (t >= datos.tiempoEnPantalla) EmpezarBajada();
                 break;
 
             case Estado.Bajando:
                 transform.Translate(Vector3.down * velocidadVertical * Time.deltaTime, Space.World);
-                if (cam.WorldToViewportPoint(transform.position).y < -0.2f) Destroy(gameObject);
+                if (cam.WorldToViewportPoint(transform.position).y < -0.2f)
+                {
+                    alSalir?.Invoke();
+                    Destroy(gameObject);
+                }
                 break;
         }
     }
@@ -74,7 +84,16 @@ public class Pato : MonoBehaviour, IDisparable
         if (disparado || TiempoRonda.Instancia == null || !TiempoRonda.Instancia.Activa) return;
 
         disparado = true;
-        estado = Estado.Bajando;
         Puntuacion.Instancia.Sumar(Puntuacion.Instancia.ObtenerValor(tipo));
+        EmpezarBajada();
+    }
+
+    // Empieza a bajar por disparo o por tiempo (no por fin de ronda) y avisa una sola vez.
+    private void EmpezarBajada()
+    {
+        estado = Estado.Bajando;
+        if (avisoBajada) return;
+        avisoBajada = true;
+        alBajar?.Invoke();
     }
 }

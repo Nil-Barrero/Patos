@@ -2,18 +2,18 @@ using System;
 using UnityEngine;
 
 // 4t: Tiempo. Cuenta atrás de la ronda.
-// Duración = duración del nivel + segundos comprados en Mejoras.
+// Todas las rondas empiezan con 5 s y las mejoras la alargan hasta la duración máxima del nivel.
 public class TiempoRonda : MonoBehaviour
 {
     public static TiempoRonda Instancia { get; private set; }
 
     [SerializeField] private NivelData nivel;
-    [SerializeField] private float duracionPorDefecto = 5f; // Si no hay nivel asignado
     [SerializeField] private bool iniciarAlComenzar = false;
 
     public NivelData Nivel => nivel;
     public float Restante { get; private set; }
     public bool Activa { get; private set; }
+    public bool Pausada { get; private set; } // Cuenta atrás congelada (ronda activa, pero el reloj no corre)
 
     public event Action AlIniciar;
     public event Action AlAcabar;
@@ -32,28 +32,38 @@ public class TiempoRonda : MonoBehaviour
 
     private void Update()
     {
-        if (!Activa) return;
+        if (!Activa || Pausada) return;
 
         Restante -= Time.deltaTime;
         if (Restante <= 0f)
         {
             Restante = 0f;
-            Terminar();
+            FinalizarRonda();
         }
     }
 
     public void IniciarRonda()
     {
-        float baseNivel = nivel != null ? nivel.duracion : duracionPorDefecto;
-        Restante = baseNivel + Mejoras.Instancia.SegundosExtra;
+        Restante = Mejoras.Instancia.DuracionTotal; // 5 s + mejoras, con tope en la duración máxima del nivel
         Activa = true;
+        Pausada = false;
         Puntuacion.Instancia.Reiniciar();
         AlIniciar?.Invoke();
     }
 
-    private void Terminar()
+    // Congela la cuenta atrás (la ronda sigue activa).
+    public void Pausar()
     {
+        if (Activa) Pausada = true;
+    }
+
+    // Termina la ronda: convierte los puntos en dinero y avisa.
+    public void FinalizarRonda()
+    {
+        if (!Activa) return;
+
         Activa = false;
+        Pausada = false;
         Puntuacion.Instancia.ConvertirADinero();
         AlAcabar?.Invoke();
     }

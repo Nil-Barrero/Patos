@@ -30,7 +30,7 @@ public class Incremental : MonoBehaviour, IDisparable
     private string Id => accion.ToString(); // Las compras se guardan por acción en Mejoras (persisten entre escenas)
 
     public int CosteActual =>
-        Mathf.RoundToInt(costeBase * Mathf.Pow(multiplicadorCoste, Mejoras.Instancia.ObtenerCompras(Id)));
+        Mathf.RoundToInt(costeBase + Mathf.Pow(multiplicadorCoste, Mejoras.Instancia.ObtenerCompras(Id)));
 
     private void Start()
     {
@@ -63,7 +63,7 @@ public class Incremental : MonoBehaviour, IDisparable
                 Mejoras.Instancia.SumarSegundos(segundosPorMejora);
                 break;
             case Accion.MasDineroPorPunto:
-                Puntuacion.Instancia.MejorarConversion(1f);
+                Puntuacion.Instancia.MejorarConversion(0.1f);
                 break;
             case Accion.MasPatosNivel:
                 Mejoras.Instancia.SumarPatos(patosPorMejora);
@@ -73,15 +73,21 @@ public class Incremental : MonoBehaviour, IDisparable
         Mejoras.Instancia.RegistrarCompra(Id); // Sube el coste y refresca los textos
     }
 
-    // No cobra más patos si el nivel ya los tiene todos.
+    // No deja comprar (ni cobra) si ya se ha llegado al límite del nivel.
     private bool PuedeComprar()
     {
-        if (accion != Accion.MasPatosNivel) return true;
-
         NivelData n = Mejoras.Instancia.NivelActual;
         if (n == null) return true;
 
-        return n.patosIniciales + Mejoras.Instancia.PatosExtra < n.eventos.Count;
+        switch (accion)
+        {
+            case Accion.MasPatosNivel:
+                return n.patosIniciales + Mejoras.Instancia.PatosExtra < n.eventos.Count;
+            case Accion.MasTiempo:
+                return !Mejoras.Instancia.TiempoAlMaximo;
+            default:
+                return true;
+        }
     }
 
     private void ActualizarTexto()

@@ -75,11 +75,40 @@ public class CharacterDialog : MonoBehaviour, IDisparable
     [Tooltip("Disparar al personaje salta a la siguiente frase. Necesita un Collider2D.")]
     [SerializeField] private bool avanzarAlDisparar = true;
 
+    [Header("Personaje de final de ronda")]
+    [Tooltip("Dice un único diálogo y avisa con AlTerminarDialogo. No empieza solo: hay que llamar a Comenzar().")]
+    [SerializeField] private bool terminarTrasUnDialogo = false;
+
+    // Se dispara cuando acaba el diálogo (solo en modo terminarTrasUnDialogo).
+    public event Action AlTerminarDialogo;
+
     private Estado estado;
     private Coroutine rutina;
     private bool avanzar;
 
-    private string Clave => string.IsNullOrEmpty(idPersonaje) ? gameObject.name : idPersonaje;
+    private PersonajeFinRonda personajeFinal;
+
+    // Modo final: un solo diálogo y avisa al acabar. Se activa con la casilla de abajo o cuando
+    // el PersonajeFinRonda del mismo objeto tiene "activo" en true (así el de la tienda sigue normal).
+    private bool ModoFinal => terminarTrasUnDialogo || (personajeFinal != null && personajeFinal.activo);
+
+    // El personaje final usa su propio progreso para no mezclarse con el personaje normal.
+    private string Clave =>
+        (string.IsNullOrEmpty(idPersonaje) ? gameObject.name : idPersonaje) + (ModoFinal ? "_final" : "");
+
+    private void Awake()
+    {
+        personajeFinal = GetComponent<PersonajeFinRonda>();
+    }
+
+    private void AsegurarEstado()
+    {
+        if (!estados.TryGetValue(Clave, out estado))
+        {
+            estado = new Estado();
+            estados[Clave] = estado;
+        }
+    }
 
     private void OnValidate()
     {
@@ -93,27 +122,32 @@ public class CharacterDialog : MonoBehaviour, IDisparable
 
     private void OnEnable()
     {
-        if (!estados.TryGetValue(Clave, out estado))
-        {
-            estado = new Estado();
-            estados[Clave] = estado;
-        }
-
         if (spriteInicial != null) AplicarSprite(spriteInicial);
         MostrarGlobo(false);
-        rutina = StartCoroutine(Rutina());
+        StartCoroutine(ArrancarTrasUnFrame());
     }
 
     private void OnDisable()
     {
         // El progreso ya está guardado en 'estado' (se actualiza en cada frase).
-        if (rutina != null) StopCoroutine(rutina);
+        StopAllCoroutines();
         rutina = null;
+    }
+
+    // Espera un frame para que quien instancia al personaje pueda configurarlo
+    // (por ejemplo activar PersonajeFinRonda) antes de decidir en qué modo funciona.
+    private IEnumerator ArrancarTrasUnFrame()
+    {
+        yield return null;
+        AsegurarEstado();
+        if (!ModoFinal) Comenzar();
     }
 
     // ---------- Flujo principal ----------
     private IEnumerator Rutina()
     {
+        if (ModoFinal) estado.dialogoActual = -1; // Este modo no retoma diálogos
+
         bool habiaInterrumpido = estado.dialogoActual >= 1 && TieneFrases(estado.dialogoActual);
 
         // 1. Dialogo 0: solo si se interrumpió un diálogo (no guarda progreso)
@@ -145,10 +179,16 @@ public class CharacterDialog : MonoBehaviour, IDisparable
             estado.frase = 0;
             yield return Reproducir(d, 0, true);
             estado.dialogoActual = -1;
+            if (ModoFinal) break;
             yield return Pausa();
         }
 
         MostrarGlobo(false);
+        if (ModoFinal)
+        {
+            rutina = null;
+            AlTerminarDialogo?.Invoke();
+        }
     }
 
     private IEnumerator Reproducir(int indiceDialogo, int desdeFrase, bool guardar)
@@ -197,11 +237,13 @@ public class CharacterDialog : MonoBehaviour, IDisparable
     // ---------- Elección aleatoria sin repetir ----------
     private int SiguienteDialogo()
     {
-        estado.pendientes.RemoveAll(i => !TieneFrases(i) || i < 1);
+        // El personaje final puede usar cualquier diálogo de la lista (incluido el 0).
+        int primero = ModoFinal ? 0 : 1;
+        estado.pendientes.RemoveAll(i => !TieneFrases(i) || i < primero);
 
         if (estado.pendientes.Count == 0)
         {
-            for (int i = 1; i < dialogos.Count; i++)
+            for (int i = primero; i < dialogos.Count; i++)
                 if (TieneFrases(i)) estado.pendientes.Add(i);
 
             if (estado.pendientes.Count == 0) return -1;
@@ -256,10 +298,21 @@ public class CharacterDialog : MonoBehaviour, IDisparable
 
     private void MostrarGlobo(bool visible)
     {
-        if (globo != null) globo.SetActive(visible);
+        if (globo == null) return;
+        globo.SetActive(visible);
+
+        // Si el texto está en otro sitio (p. ej. en un Canvas), también se oculta con el globo.
+        if (textoDialogo != null && !textoDialogo.transform.IsChildOf(globo.transform))
+            textoDialogo.gameObject.SetActive(visible);
     }
 
     // ---------- API pública ----------
+    public void Comenzar()
+    {
+        AsegurarEstado();
+        if (rutina == null && isActiveAndEnabled) rutina = StartCoroutine(Rutina());
+    }
+
     public void SaltarFrase() => avanzar = true;
 
     public void RecibirDisparo()

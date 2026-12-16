@@ -770,6 +770,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 995198418032943400, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
+      propertyPath: prefabPersonaje
+      value: 
+      objectReference: {fileID: 2548429786361834515, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+    - target: {fileID: 995198418032943400, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
+      propertyPath: retrasoPersonaje
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3007135746144040466, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
       propertyPath: m_Name
       value: Manager

@@ -290,7 +290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: multiplicadorCoste
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4820166932510483822, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -541,6 +541,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: costeBase
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: textoCoste
       value: 
       objectReference: {fileID: 1838590368}
@@ -723,6 +727,10 @@ PrefabInstance:
       propertyPath: patosPorMejora
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: multiplicadorCoste
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7193020242034402073, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: m_Name
       value: Mejora
@@ -851,9 +859,269 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2548429786361834515, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: activo
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3294344179405140772, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: m_Name
       value: Character
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: globo
+      value: 
+      objectReference: {fileID: 2920831656995930639}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: textoDialogo
+      value: 
+      objectReference: {fileID: 2920831656995930640}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: spriteRenderer
+      value: 
+      objectReference: {fileID: 2920831656995930638}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].nombre
+      value: Hola, has vuelto
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].nombre
+      value: Necesito Patos
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].nombre
+      value: Esto me recuerda a un Pato
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].nombre
+      value: Te matare
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[0].texto
+      value: Hola, has vuelto
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[1].texto
+      value: "\xBFVienes a por..."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[2].texto
+      value: MAS PATOS?!
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[3].texto
+      value: Como te decia...
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[0].texto
+      value: "NECESITO M\xC1S PATOS"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[1].texto
+      value: "TRAED M\xC1S PATOS"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[2].texto
+      value: Porfabor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[0].texto
+      value: Sabes algo...
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[1].texto
+      value: Esto me recuerda un puzle...
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[2].texto
+      value: "Dice as\xED..."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[3].texto
+      value: "Si en una sala hay 2 patos y llegan 5 m\xE1s \xBFCuantos patos hay?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[4].texto
+      value: La respuesta es...
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[5].texto
+      value: NO LOS SUFICIENTES
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[6].texto
+      value: Obiamente
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[0].texto
+      value: "Si no hay m\xE1s patos pronto..."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[1].texto
+      value: Te matare
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[2].texto
+      value: 'Na, es broma... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[3].texto
+      value: "\xBFO no lo es?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[4].texto
+      value: 'Si lo es... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[5].texto
+      value: "Pero por si acaso trae m\xE1s patos"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[3].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[0].sprite
+      value: 
+      objectReference: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[1].sprite
+      value: 
+      objectReference: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[2].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[0].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[1].sprite
+      value: 
+      objectReference: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[2].sprite
+      value: 
+      objectReference: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[3].sprite
+      value: 
+      objectReference: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[4].sprite
+      value: 
+      objectReference: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[5].sprite
+      value: 
+      objectReference: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[6].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[0].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[1].sprite
+      value: 
+      objectReference: {fileID: -2573694337256866539, guid: 9adf72e4c3c37d04fb56fca66502073a, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[2].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[3].sprite
+      value: 
+      objectReference: {fileID: -2573694337256866539, guid: 9adf72e4c3c37d04fb56fca66502073a, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[4].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[5].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[0].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[1].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[1].frases.Array.data[2].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[0].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[1].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[2].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[3].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[4].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[5].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[2].frases.Array.data[6].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[0].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[1].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[2].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[3].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[4].duracion
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[3].frases.Array.data[5].duracion
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6535174772891668133, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -900,6 +1168,27 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+--- !u!212 &2920831656995930638 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 8144875415872227671, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+  m_PrefabInstance: {fileID: 2920831656995930637}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2920831656995930639 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3963990430163910751, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+  m_PrefabInstance: {fileID: 2920831656995930637}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2920831656995930640 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 379493205478986094, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+  m_PrefabInstance: {fileID: 2920831656995930637}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
