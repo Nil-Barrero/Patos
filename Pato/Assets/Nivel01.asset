@@ -12,327 +12,127 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7df90c9cf1ab74b449a6147d0c66dc8a, type: 3}
   m_Name: Nivel01
   m_EditorClassIdentifier: 
-  duracion: 45
-  patosIniciales: 1
+  duracion: 60
+  patosIniciales: 30
   repetir: 0
   eventos:
-  - tiempo: 0.3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.34473327
-    altura: 0.45645237
-    patron: 2
-    amplitud: 0.1794
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 0.3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.7084
-    altura: 0.45645237
-    patron: 2
-    amplitud: 0.1794
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 1
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5017182
-    altura: 0.56013745
-    patron: 1
-    amplitud: 0.388
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 2
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5017182
-    altura: 0.5
-    patron: 1
-    amplitud: 0.4
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.6316
-    altura: 0.5014
-    patron: 2
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.4064
-    altura: 0.5014
-    patron: 2
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 3
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.3988
-    altura: 0.342
-    patron: 2
-    amplitud: 0.1618
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 1
-  - tiempo: 4.2
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.4409
-    altura: 0.4283
-    patron: 1
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 4.2
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5945
-    altura: 0.4283
-    patron: 1
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 6.4
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.506
-    altura: 0.4283
-    patron: 1
-    amplitud: 0.5
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 7.5
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.506
-    altura: 0.6659
-    patron: 1
-    amplitud: 0.5
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: -3
-  - tiempo: 8.5
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.506
-    altura: 0.5629
-    patron: 1
-    amplitud: 0.5
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 10
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.506
-    altura: 0.5629
-    patron: 4
-    amplitud: 0.1452
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 10.92
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5945
-    altura: 0.4283
-    patron: 1
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 12
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.506
-    altura: 0.4627
-    patron: 4
-    amplitud: 0.1452
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 13.1
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5945
-    altura: 0.4283
-    patron: 1
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 14
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.6302
-    altura: 0.342
-    patron: 2
-    amplitud: 0.1618
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 1
-  - tiempo: 14
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.5108
-    altura: 0.342
-    patron: 2
-    amplitud: 0.1618
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 1
-  - tiempo: 14
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.3988
-    altura: 0.342
-    patron: 2
-    amplitud: 0.1618
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 1
-  - tiempo: 16
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.5096
-    altura: 0.4638
-    patron: 1
-    amplitud: 0.1618
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 17
-    prefab: {fileID: 985776677143129032, guid: c54e4e6079ca80a4cae8fb415b1529bf, type: 3}
-    posX: 0.341
-    altura: 0.7253
-    patron: 1
-    amplitud: 0.1618
-    velocidad: 1
-    tiempoEnPantalla: 1.5
-    capaSorting: 
-    ordenEnCapa: -5
-  - tiempo: 18
-    prefab: {fileID: 985776677143129032, guid: c54e4e6079ca80a4cae8fb415b1529bf, type: 3}
-    posX: 0.5041
-    altura: 0.7253
-    patron: 1
-    amplitud: 0.1618
-    velocidad: 1
-    tiempoEnPantalla: 1.5
-    capaSorting: 
-    ordenEnCapa: -5
-  - tiempo: 19
-    prefab: {fileID: 985776677143129032, guid: c54e4e6079ca80a4cae8fb415b1529bf, type: 3}
-    posX: 0.6339
-    altura: 0.7253
-    patron: 1
-    amplitud: 0.1618
-    velocidad: 1
-    tiempoEnPantalla: 1.5
-    capaSorting: 
-    ordenEnCapa: -5
-  - tiempo: 20.49
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5017182
-    altura: 0.5
-    patron: 1
-    amplitud: 0.4
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 22.45
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.4064
-    altura: 0.5014
-    patron: 2
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 23.52
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.506
-    altura: 0.4627
-    patron: 4
-    amplitud: 0.1452
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 24.67
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.4064
-    altura: 0.5014
-    patron: 2
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 25.92
-    prefab: {fileID: 985776677143129032, guid: c54e4e6079ca80a4cae8fb415b1529bf, type: 3}
-    posX: 0.4444
-    altura: 0.4288
-    patron: 5
-    amplitud: 0.1618
-    velocidad: 1
-    tiempoEnPantalla: 1.5
-    capaSorting: 
-    ordenEnCapa: 0
-  - tiempo: 27.06
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.4409
-    altura: 0.4283
-    patron: 1
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 28.3
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.5108
-    altura: 0.342
-    patron: 2
-    amplitud: 0.1618
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 1
-  - tiempo: 28.4
-    prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
-    posX: 0.6302
-    altura: 0.342
-    patron: 2
-    amplitud: 0.1618
-    velocidad: 6
-    tiempoEnPantalla: 5
-    capaSorting: 
-    ordenEnCapa: 1
-  - tiempo: 28.43
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5197
-    altura: 0.343
-    patron: 1
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 2
-    capaSorting: 
-    ordenEnCapa: 1
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 0
+    columna: 0
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 1
+    columna: 0
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 2
+    columna: 0
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 0
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 4
+    columna: 0
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 5
+    columna: 0
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 5
+    columna: 1
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 4
+    columna: 1
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 1
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 2
+    columna: 1
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 1
+    columna: 1
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 0
+    columna: 1
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 0
+    columna: 2
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 1
+    columna: 2
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 2
+    columna: 2
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 2
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 4
+    columna: 2
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 5
+    columna: 2
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 5
+    columna: 3
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 4
+    columna: 3
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 3
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 2
+    columna: 3
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 1
+    columna: 3
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 0
+    columna: 3
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 0
+    columna: 4
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 1
+    columna: 4
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 2
+    columna: 4
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 4
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 4
+    columna: 4
+  - tiempo: 0.5
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 5
+    columna: 4

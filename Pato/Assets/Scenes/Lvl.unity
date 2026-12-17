@@ -986,6 +986,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 5614476833152840957, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
+      propertyPath: nivel
+      value: 
+      objectReference: {fileID: 11400000, guid: 08f74d1843871aa46b8bbb0af0214aa4, type: 2}
     - target: {fileID: 7288712186775123853, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
