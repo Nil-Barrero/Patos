@@ -1,146 +1,98 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 
-// Lee los eventos del NivelData activo y genera cada pato en su momento y posición.
-// Solo se usan los primeros N patos de la lista: N = patosIniciales + mejoras compradas.
-// Cuando han desaparecido todos los patos que iban a salir (disparados o porque se han ido solos),
-// aparece el personaje final.
-public class SpawnerPatos : MonoBehaviour
+// Ventana: Herramientas > Editor de Niveles
+//   Pestaña 1: Creador de patos  (EditorNiveles.Patos.cs)
+//   Pestaña 2: Creador de niveles (EditorNiveles.Niveles.cs)
+public partial class EditorNiveles : EditorWindow
 {
-    [SerializeField] private float alturaAparicion = -0.15f; // Fuera de pantalla, por debajo
+    private const float AspectoVista = 16f / 9f;
+    private static readonly string[] Pestanas = { "Creador de patos", "Creador de niveles" };
 
-    [Header("Personaje final")]
-    [SerializeField] private PersonajeFinRonda prefabPersonaje;
-    [SerializeField] private float retrasoPersonaje = 1f; // Segundos entre que sale el último pato y que aparece
+    private int pestana;
+    private List<PatoData> patos = new List<PatoData>();
 
-    private NivelData nivel;
-    private List<EventoSpawn> eventos;
-    private int indice;
-    private float temporizador;
-    private bool estabaActiva;
+    [MenuItem("Herramientas/Editor de Niveles")]
+    public static void Abrir() => GetWindow<EditorNiveles>("Editor de Niveles");
 
-    private int idRonda;        // Para ignorar avisos de patos de rondas anteriores
-    private int previstos;      // Patos que van a salir en esta ronda
-    private int bajados;    // Patos que ya no son objetivo (disparados o que se han ido solos)
-    private int salidos;    // Patos que ya han salido de pantalla
-    private bool vigilarFinal;
-    private bool personajePendiente;
-    private float esperaPersonaje;
+    private void OnEnable() => RefrescarPatos();
 
-    private void Update()
+    private void OnProjectChange()
     {
-        TiempoRonda tr = TiempoRonda.Instancia;
-        bool activa = tr != null && tr.Activa;
-
-        if (activa && !estabaActiva) Preparar(tr.Nivel); // Ha empezado una ronda
-        estabaActiva = activa;
-
-        if (!activa || eventos == null)
-        {
-            personajePendiente = false;
-            return;
-        }
-
-        if (personajePendiente)
-        {
-            esperaPersonaje -= Time.deltaTime;
-            if (esperaPersonaje <= 0f)
-            {
-                personajePendiente = false;
-                GenerarPersonaje();
-            }
-            return;
-        }
-
-        if (tr.Pausada) return;
-
-        temporizador += Time.deltaTime;
-
-        while (indice < eventos.Count && eventos[indice].tiempo <= temporizador)
-        {
-            Generar(eventos[indice]);
-            indice++;
-        }
-
-        // Modo bucle: cuando han salido todos, vuelven a empezar tras 1 s.
-        if (nivel.repetir && eventos.Count > 0 && indice >= eventos.Count)
-        {
-            float periodo = eventos[eventos.Count - 1].tiempo + 1f;
-            if (temporizador >= periodo)
-            {
-                temporizador -= periodo;
-                indice = 0;
-            }
-        }
+        RefrescarPatos();
+        Repaint();
     }
 
-    private void Preparar(NivelData n)
+    private void OnDisable()
     {
-        nivel = n;
-        indice = 0;
-        temporizador = 0f;
-        idRonda++;
-        bajados = 0;
-        salidos = 0;
-        previstos = 0;
-        vigilarFinal = false;
-        personajePendiente = false;
-
-        if (n == null) { eventos = null; return; }
-
-        int activos = n.patosIniciales + Mejoras.Instancia.PatosExtra;
-        eventos = n.eventos.OrderBy(e => e.tiempo).Take(activos).ToList(); // OrderBy es estable
-
-        // Patos que de verdad saldrán: los que aparecen antes de que acabe el tiempo de esta ronda.
-        float total = Mejoras.Instancia.DuracionTotal;
-        previstos = eventos.Count(e => e.prefab != null && e.tiempo < total);
-        vigilarFinal = prefabPersonaje != null && !n.repetir && previstos > 0;
+        if (nivel != null) EditorUtility.SetDirty(nivel);
+        if (patoSel != null) EditorUtility.SetDirty(patoSel);
+        AssetDatabase.SaveAssets();
     }
 
-    private void Generar(EventoSpawn e)
+    private void OnGUI()
     {
-        if (e.prefab == null) return;
+        pestana = GUILayout.Toolbar(pestana, Pestanas, GUILayout.Height(26f));
+        EditorGUILayout.Space();
 
-        Vector3 pos = Camera.main.ViewportToWorldPoint(new Vector3(e.posX, alturaAparicion, 0f));
-        pos.z = 0f;
-
-        int rondaDelPato = idRonda;
-        Pato pato = Instantiate(e.prefab, pos, Quaternion.identity);
-        pato.Inicializar(e, () => AlBajarPato(rondaDelPato), () => AlSalirPato(rondaDelPato));
+        if (pestana == 0) DibujarPestanaPatos();
+        else DibujarPestanaNiveles();
     }
 
-    private bool RondaEnCurso(int ronda) =>
-        ronda == idRonda && vigilarFinal && TiempoRonda.Instancia != null && TiempoRonda.Instancia.Activa;
-
-    // Un pato deja de ser objetivo (disparado o se le acaba el tiempo).
-    private void AlBajarPato(int ronda)
+    // ---------- Utilidades compartidas ----------
+    private void RefrescarPatos()
     {
-        if (!RondaEnCurso(ronda)) return;
-
-        bajados++;
-        if (bajados >= previstos)
-            TiempoRonda.Instancia.Pausar(); // Ya no queda ningún pato activo: el reloj se para
+        patos = AssetDatabase.FindAssets("t:PatoData")
+            .Select(g => AssetDatabase.LoadAssetAtPath<PatoData>(AssetDatabase.GUIDToAssetPath(g)))
+            .Where(p => p != null)
+            .OrderBy(p => NombreDe(p))
+            .ToList();
     }
 
-    // Un pato sale de pantalla. Cuando han salido todos, llega el personaje.
-    private void AlSalirPato(int ronda)
+    private static string NombreDe(PatoData p)
     {
-        if (!RondaEnCurso(ronda)) return;
-
-        salidos++;
-        if (salidos >= previstos)
-        {
-            personajePendiente = true;
-            esperaPersonaje = retrasoPersonaje;
-            vigilarFinal = false;
-        }
+        if (p == null) return "(sin pato)";
+        return string.IsNullOrEmpty(p.nombre) ? p.name : p.nombre;
     }
 
-    private void GenerarPersonaje()
+    private static Color ColorDe(PatoData p)
     {
-        PersonajeFinRonda personaje = Instantiate(prefabPersonaje);
-        personaje.Activar(); // El prefab viene con "activo" en false; solo este lo activa
-        personaje.Inicializar(alturaAparicion);
+        if (p == null) return Color.gray;
+        return Color.HSVToRGB((Mathf.Abs(p.name.GetHashCode()) % 360) / 360f, 0.6f, 1f);
+    }
+
+    private float AnchoTotal() => Mathf.Min(position.width - 30f, 720f);
+
+    // Reserva un rectángulo 16:9 (la pantalla del juego), con un margen a la izquierda para etiquetas.
+    private Rect ReservarVista(float margenIzquierdo)
+    {
+        float total = AnchoTotal();
+        float w = total - margenIzquierdo;
+        float h = w / AspectoVista;
+        Rect fila = GUILayoutUtility.GetRect(total, h);
+        return new Rect(fila.x + margenIzquierdo, fila.y, w, h);
+    }
+
+    private Rect ReservarAncho(float alto)
+    {
+        float w = AnchoTotal();
+        Rect fila = GUILayoutUtility.GetRect(w, alto);
+        return new Rect(fila.x, fila.y, w, alto);
+    }
+
+    // Coordenadas de pantalla del juego (0-1, el 0 abajo) <-> píxeles del rectángulo del editor
+    private static Vector2 AGui(Rect r, Vector2 vp) => new Vector2(r.x + vp.x * r.width, r.yMax - vp.y * r.height);
+    private static Vector2 DeGui(Rect r, Vector2 p) => new Vector2((p.x - r.x) / r.width, (r.yMax - p.y) / r.height);
+    private static Vector2 Limitar(Vector2 p) => new Vector2(Mathf.Clamp01(p.x), Mathf.Clamp01(p.y));
+
+    private static string PopupCapa(string actual)
+    {
+        List<string> capas = new List<string> { "(la del prefab)" };
+        foreach (SortingLayer l in SortingLayer.layers) capas.Add(l.name);
+        int idx = Mathf.Max(0, capas.IndexOf(actual));
+        idx = EditorGUILayout.Popup("Sorting Layer", idx, capas.ToArray());
+        return idx == 0 ? "" : capas[idx];
     }
 }
