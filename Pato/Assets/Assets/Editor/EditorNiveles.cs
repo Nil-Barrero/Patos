@@ -184,7 +184,7 @@ public class EditorNiveles : EditorWindow
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Capa de dibujado", EditorStyles.boldLabel);
         p2.capaSorting = PopupCapa(p2.capaSorting);
-        p2.ordenEnCapa = EditorGUILayout.IntField("Orden en la capa", p2.ordenEnCapa);
+        p2.ordenEnCapa = EditorGUILayout.IntField("Orden extra en la capa", p2.ordenEnCapa);
 
         EditorGUILayout.EndScrollView();
         if (EditorGUI.EndChangeCheck())
@@ -285,6 +285,7 @@ public class EditorNiveles : EditorWindow
     private Vector2 scrollNivel;
     private Vector2 scrollEventos;
     private GUIStyle estiloCasilla;
+    private bool mostrarOrdenFilas = true;
 
     private void DibujarPestanaNiveles()
     {
@@ -301,6 +302,7 @@ public class EditorNiveles : EditorWindow
         if (seleccionado >= nivel.eventos.Count) seleccionado = -1;
 
         Undo.RecordObject(nivel, "Editar nivel");
+        nivel.AsegurarOrdenFilas();
         EditorGUI.BeginChangeCheck();
         scrollNivel = EditorGUILayout.BeginScrollView(scrollNivel);
 
@@ -313,6 +315,7 @@ public class EditorNiveles : EditorWindow
 
         EditorGUILayout.Space();
         DibujarMapa();
+        DibujarOrdenFilas();
         DibujarLineaTiempo();
         DibujarBotonesNivel();
         DibujarListaEventos();
@@ -357,7 +360,7 @@ public class EditorNiveles : EditorWindow
             modo = GUILayout.Toolbar(modo, new[] { "Colocar (click en una casilla)", "Seleccionar (click en una casilla)" });
         }
 
-        const float margen = 100f;
+        const float margen = 150f;
         Rect r = ReservarVista(margen);
         EditorGUI.DrawRect(r, new Color(0.12f, 0.15f, 0.22f));
 
@@ -374,7 +377,8 @@ public class EditorNiveles : EditorWindow
             Handles.color = new Color(1f, 1f, 1f, 0.07f);
             Handles.DrawLine(new Vector3(r.x, centroFila.y), new Vector3(r.xMax, centroFila.y));
             GUI.Label(new Rect(r.x - margen, centroFila.y - 9f, margen - 4f, 18f),
-                RejillaNivel.NombreFila(f) + "  y " + RejillaNivel.Posicion(f, 0).y.ToString("0.00"), EditorStyles.miniLabel);
+                RejillaNivel.NombreFila(f) + "  y " + RejillaNivel.Posicion(f, 0).y.ToString("0.00") +
+                "  ord " + nivel.OrdenFila(f), EditorStyles.miniLabel);
         }
 
         // Etiquetas de columna
@@ -468,6 +472,24 @@ public class EditorNiveles : EditorWindow
 
         int pos = enCasilla.IndexOf(seleccionado);
         seleccionado = enCasilla[(pos + 1) % enCasilla.Count];
+    }
+
+    // ---------- Orden en la capa por fila ----------
+    private void DibujarOrdenFilas()
+    {
+        mostrarOrdenFilas = EditorGUILayout.Foldout(mostrarOrdenFilas, "Orden en la capa por fila (mayor = más delante)", true);
+        if (!mostrarOrdenFilas) return;
+
+        EditorGUI.indentLevel++;
+        for (int f = RejillaNivel.Filas - 1; f >= 0; f--) // De arriba (fondo) a abajo (frente), como en el mapa
+            nivel.ordenPorFila[f] = EditorGUILayout.IntField(RejillaNivel.NombreFila(f), nivel.ordenPorFila[f]);
+        EditorGUI.indentLevel--;
+
+        EditorGUILayout.HelpBox("El pato usa: orden del prefab + 'Orden extra' del pato + el orden de su fila.", MessageType.None);
+        if (GUILayout.Button("Restaurar valores por defecto (el frente delante)"))
+        {
+            for (int f = 0; f < RejillaNivel.Filas; f++) nivel.ordenPorFila[f] = NivelData.OrdenPorDefecto(f);
+        }
     }
 
     // ---------- Línea de tiempo ----------
@@ -583,6 +605,8 @@ public class EditorNiveles : EditorWindow
 
         e.fila = EditorGUILayout.Popup("Fila", Mathf.Clamp(e.fila, 0, nombresFilas.Length - 1), nombresFilas);
         e.columna = EditorGUILayout.Popup("Columna", Mathf.Clamp(e.columna, 0, nombresCols.Length - 1), nombresCols);
+        EditorGUILayout.HelpBox("Orden en la capa: fila " + nivel.OrdenFila(e.fila) +
+            (e.pato != null ? " + extra del pato " + e.pato.ordenEnCapa : "") + " (se suma al orden del prefab)", MessageType.None);
     }
 
     private void DibujarAvisos()

@@ -26,8 +26,6 @@ public class Puntuacion : MonoBehaviour
 
     public int ObtenerValor(TipoPato tipo) => puntosPorTipo[(int)tipo];
 
-    public void MejorarValor(TipoPato tipo, int cantidad = 1) => puntosPorTipo[(int)tipo] += cantidad;
-
     public void MejorarConversion(float cantidad) => dineroPorPunto += cantidad;
 
     public void Sumar(int cantidad)

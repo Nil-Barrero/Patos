@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5965083935738321679}
   - component: {fileID: 9020284385431611640}
+  - component: {fileID: 2114807833411561524}
+  - component: {fileID: 9193685298703838170}
   m_Layer: 0
   m_Name: grass2_0 (3)
   m_TagString: Untagged
@@ -87,6 +89,77 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &2114807833411561524
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475637337441624479}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2.16}
+    newSize: {x: 1.32, y: 2.16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.42999998, y: 0.90999997}
+      - {x: 0.29999998, y: 0.91999996}
+      - {x: 0.14999999, y: 0.84}
+      - {x: -0.19999999, y: 0.95}
+      - {x: -0.21, y: 1.0699999}
+      - {x: -0.25, y: 1.0799999}
+      - {x: -0.44, y: 1.0799999}
+      - {x: -0.65999997, y: 0.84999996}
+      - {x: -0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: 0.84}
+      - {x: 0.64, y: 0.84}
+  m_UseDelaunayMesh: 0
+--- !u!114 &9193685298703838170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475637337441624479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &781935097614922827
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,6 +170,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5633376466235887993}
   - component: {fileID: 5871402474208707129}
+  - component: {fileID: 6569528342472750370}
+  - component: {fileID: 1715470870917339178}
   m_Layer: 0
   m_Name: grass1_0
   m_TagString: Untagged
@@ -174,6 +249,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &6569528342472750370
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 781935097614922827}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2}
+    newSize: {x: 1.32, y: 2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.14, y: 1}
+      - {x: -0.61, y: 1}
+      - {x: -0.65999997, y: 0.94}
+      - {x: -0.65999997, y: -1}
+      - {x: 0.65999997, y: -1}
+      - {x: 0.65999997, y: 0.91999996}
+      - {x: 0.64, y: 0.93}
+  m_UseDelaunayMesh: 0
+--- !u!114 &1715470870917339178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 781935097614922827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1779764640367814196
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,6 +325,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5680850272927769168}
   - component: {fileID: 271302010098090231}
+  - component: {fileID: 2184839869447778811}
+  - component: {fileID: 5193318668683232720}
   m_Layer: 0
   m_Name: grass1_0 (1)
   m_TagString: Untagged
@@ -261,6 +404,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &2184839869447778811
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779764640367814196}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2}
+    newSize: {x: 1.32, y: 2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.14, y: 1}
+      - {x: -0.61, y: 1}
+      - {x: -0.65999997, y: 0.94}
+      - {x: -0.65999997, y: -1}
+      - {x: 0.65999997, y: -1}
+      - {x: 0.65999997, y: 0.91999996}
+      - {x: 0.64, y: 0.93}
+  m_UseDelaunayMesh: 0
+--- !u!114 &5193318668683232720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779764640367814196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2464861260341802658
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +519,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4779487313355956398}
   - component: {fileID: 7198893655282341147}
+  - component: {fileID: 6168001407980970233}
+  - component: {fileID: 8624489264064432766}
   m_Layer: 0
   m_Name: grass1_0 (2)
   m_TagString: Untagged
@@ -387,6 +598,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &6168001407980970233
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3596827784644781746}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2}
+    newSize: {x: 1.32, y: 2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.14, y: 1}
+      - {x: -0.61, y: 1}
+      - {x: -0.65999997, y: 0.94}
+      - {x: -0.65999997, y: -1}
+      - {x: 0.65999997, y: -1}
+      - {x: 0.65999997, y: 0.91999996}
+      - {x: 0.64, y: 0.93}
+  m_UseDelaunayMesh: 0
+--- !u!114 &8624489264064432766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3596827784644781746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4174422455524295832
 GameObject:
   m_ObjectHideFlags: 0
@@ -397,6 +674,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7824225650840664386}
   - component: {fileID: 3260883334286502249}
+  - component: {fileID: 3170650496036440720}
+  - component: {fileID: 2071583596811655456}
   m_Layer: 0
   m_Name: grass2_0 (2)
   m_TagString: Untagged
@@ -474,6 +753,77 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &3170650496036440720
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4174422455524295832}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2.16}
+    newSize: {x: 1.32, y: 2.16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.42999998, y: 0.90999997}
+      - {x: 0.29999998, y: 0.91999996}
+      - {x: 0.14999999, y: 0.84}
+      - {x: -0.19999999, y: 0.95}
+      - {x: -0.21, y: 1.0699999}
+      - {x: -0.25, y: 1.0799999}
+      - {x: -0.44, y: 1.0799999}
+      - {x: -0.65999997, y: 0.84999996}
+      - {x: -0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: 0.84}
+      - {x: 0.64, y: 0.84}
+  m_UseDelaunayMesh: 0
+--- !u!114 &2071583596811655456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4174422455524295832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6876183258689371489
 GameObject:
   m_ObjectHideFlags: 0
@@ -484,6 +834,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2137469271520563968}
   - component: {fileID: 8102181594525471137}
+  - component: {fileID: 1414066605778369185}
+  - component: {fileID: 4031943467835229796}
   m_Layer: 0
   m_Name: grass2_0
   m_TagString: Untagged
@@ -561,6 +913,77 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &1414066605778369185
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6876183258689371489}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2.16}
+    newSize: {x: 1.32, y: 2.16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.42999998, y: 0.90999997}
+      - {x: 0.29999998, y: 0.91999996}
+      - {x: 0.14999999, y: 0.84}
+      - {x: -0.19999999, y: 0.95}
+      - {x: -0.21, y: 1.0699999}
+      - {x: -0.25, y: 1.0799999}
+      - {x: -0.44, y: 1.0799999}
+      - {x: -0.65999997, y: 0.84999996}
+      - {x: -0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: 0.84}
+      - {x: 0.64, y: 0.84}
+  m_UseDelaunayMesh: 0
+--- !u!114 &4031943467835229796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6876183258689371489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6894231342146865470
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,6 +994,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5660428484101845294}
   - component: {fileID: 8730500662434463930}
+  - component: {fileID: 6271898549441066992}
+  - component: {fileID: 5729444190349826134}
   m_Layer: 0
   m_Name: grass1_0 (3)
   m_TagString: Untagged
@@ -648,6 +1073,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &6271898549441066992
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894231342146865470}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2}
+    newSize: {x: 1.32, y: 2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.14, y: 1}
+      - {x: -0.61, y: 1}
+      - {x: -0.65999997, y: 0.94}
+      - {x: -0.65999997, y: -1}
+      - {x: 0.65999997, y: -1}
+      - {x: 0.65999997, y: 0.91999996}
+      - {x: 0.64, y: 0.93}
+  m_UseDelaunayMesh: 0
+--- !u!114 &5729444190349826134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894231342146865470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8366328801739748839
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,6 +1149,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1733289942969287612}
   - component: {fileID: 2457513449664585951}
+  - component: {fileID: 8113095613523686137}
+  - component: {fileID: 1220664835720118712}
   m_Layer: 0
   m_Name: grass2_0 (1)
   m_TagString: Untagged
@@ -735,3 +1228,74 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &8113095613523686137
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8366328801739748839}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.32, y: 2.16}
+    newSize: {x: 1.32, y: 2.16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.42999998, y: 0.90999997}
+      - {x: 0.29999998, y: 0.91999996}
+      - {x: 0.14999999, y: 0.84}
+      - {x: -0.19999999, y: 0.95}
+      - {x: -0.21, y: 1.0699999}
+      - {x: -0.25, y: 1.0799999}
+      - {x: -0.44, y: 1.0799999}
+      - {x: -0.65999997, y: 0.84999996}
+      - {x: -0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: -1.0799999}
+      - {x: 0.65999997, y: 0.84}
+      - {x: 0.64, y: 0.84}
+  m_UseDelaunayMesh: 0
+--- !u!114 &1220664835720118712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8366328801739748839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

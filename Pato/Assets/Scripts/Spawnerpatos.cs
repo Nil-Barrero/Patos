@@ -113,7 +113,7 @@ public class SpawnerPatos : MonoBehaviour
 
         int rondaDelPato = idRonda;
         Pato pato = Instantiate(e.pato.prefab, pos, Quaternion.identity);
-        pato.Inicializar(e.pato, inicio, null, () => AlSalirPato(rondaDelPato));
+        pato.Inicializar(e.pato, inicio, nivel.OrdenFila(e.fila), null, () => AlSalirPato(rondaDelPato));
     }
 
     private bool RondaEnCurso(int ronda) =>

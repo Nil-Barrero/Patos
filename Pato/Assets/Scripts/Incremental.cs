@@ -6,26 +6,31 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class Incremental : MonoBehaviour, IDisparable
 {
+    // Los números se mantienen fijos para no descolocar las mejoras que ya tengas puestas en las escenas.
     public enum Accion
     {
-        MejorarPatoNormal,
-        MejorarPatoDorado,
-        MejorarPatoRapido,
-        MasTiempo,          // +segundosPorMejora a la duración del nivel
-        MasDineroPorPunto,
-        MasPatosNivel       // +patosPorMejora patos más en el nivel
+        MasTiempo = 3,          // +segundosPorMejora a la duración del nivel
+        MasDineroPorPunto = 4,  // +cuaksPorPuntoPorMejora Cuaks por cada punto
+        MasPatosNivel = 5       // +patosPorMejora patos más en el nivel
     }
 
-    [SerializeField] private Accion accion;
+    [SerializeField] private Accion accion = Accion.MasTiempo;
     [SerializeField] private int costeBase = 10;
-    [SerializeField] private float multiplicadorCoste = 1.5f; // El coste sube con cada compra
+    [SerializeField] private float multiplicadorCoste = 1.5f; // Lo que sube el coste con cada compra (coste = base + multiplicador * compras)
     [SerializeField] private float segundosPorMejora = 5f;
     [SerializeField] private int patosPorMejora = 1;
+    [SerializeField] private float cuaksPorPuntoPorMejora = 0.1f;
 
     [Header("Texto del coste")]
     [SerializeField] private TMP_Text textoCoste;
     [SerializeField] private string formatoCoste = "{0} Cuaks";
     [SerializeField] private string textoMaximo = "MAX";
+
+    [Header("Feedback al disparar")]
+    [Tooltip("Texto que sale al comprar. Vacío = uno automático según la acción (por ejemplo \"+5 segundos\").")]
+    [SerializeField] private string textoFeedback = "";
+    [Tooltip("Opcional: texto que sale si no hay Cuaks suficientes. Vacío = no sale nada.")]
+    [SerializeField] private string textoSinDinero = "";
 
     private string Id => accion.ToString(); // Las compras se guardan por acción en Mejoras (persisten entre escenas)
 
@@ -46,24 +51,19 @@ public class Incremental : MonoBehaviour, IDisparable
     public void RecibirDisparo()
     {
         if (!PuedeComprar()) return;
-        if (!Dinero.Instancia.Gastar(CosteActual)) return; // No hay dinero suficiente
+        if (!Dinero.Instancia.Gastar(CosteActual)) // No hay dinero suficiente
+        {
+            MostrarFeedback(textoSinDinero);
+            return;
+        }
 
         switch (accion)
         {
-            case Accion.MejorarPatoNormal:
-                Puntuacion.Instancia.MejorarValor(TipoPato.Normal, 1);
-                break;
-            case Accion.MejorarPatoDorado:
-                Puntuacion.Instancia.MejorarValor(TipoPato.Dorado, 1);
-                break;
-            case Accion.MejorarPatoRapido:
-                Puntuacion.Instancia.MejorarValor(TipoPato.Rapido, 1);
-                break;
             case Accion.MasTiempo:
                 Mejoras.Instancia.SumarSegundos(segundosPorMejora);
                 break;
             case Accion.MasDineroPorPunto:
-                Puntuacion.Instancia.MejorarConversion(0.1f);
+                Puntuacion.Instancia.MejorarConversion(cuaksPorPuntoPorMejora);
                 break;
             case Accion.MasPatosNivel:
                 Mejoras.Instancia.SumarPatos(patosPorMejora);
@@ -71,6 +71,7 @@ public class Incremental : MonoBehaviour, IDisparable
         }
 
         Mejoras.Instancia.RegistrarCompra(Id); // Sube el coste y refresca los textos
+        MostrarFeedback(string.IsNullOrEmpty(textoFeedback) ? TextoPorDefecto() : textoFeedback);
     }
 
     // No deja comprar (ni cobra) si ya se ha llegado al límite del nivel.
@@ -87,6 +88,26 @@ public class Incremental : MonoBehaviour, IDisparable
                 return !Mejoras.Instancia.TiempoAlMaximo;
             default:
                 return true;
+        }
+    }
+
+    // Texto flotante encima de la mejora.
+    private void MostrarFeedback(string texto)
+    {
+        if (string.IsNullOrEmpty(texto) || FeedbackDisparo.Instancia == null) return;
+
+        Bounds b = GetComponent<Collider2D>().bounds;
+        FeedbackDisparo.Instancia.MostrarTexto(texto, new Vector3(b.center.x, b.max.y, transform.position.z));
+    }
+
+    private string TextoPorDefecto()
+    {
+        switch (accion)
+        {
+            case Accion.MasTiempo: return "+" + segundosPorMejora.ToString("0.#") + " segundos";
+            case Accion.MasDineroPorPunto: return "+" + cuaksPorPuntoPorMejora.ToString("0.##") + " Cuaks por punto";
+            case Accion.MasPatosNivel: return "+" + patosPorMejora + (patosPorMejora == 1 ? " pato" : " patos");
+            default: return "";
         }
     }
 

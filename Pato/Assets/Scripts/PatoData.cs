@@ -26,5 +26,5 @@ public class PatoData : ScriptableObject
 
     [Header("Capa de dibujado")]
     public string capaSorting = "";        // Sorting Layer. Vacío = la que tenga el prefab
-    public int ordenEnCapa = 0;            // Se suma al orden del prefab (mayor = más delante)
+    public int ordenEnCapa = 0;            // Extra que se suma al orden del prefab y al orden de la fila del nivel
 }

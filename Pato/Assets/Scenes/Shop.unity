@@ -281,8 +281,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 610413931}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoFeedback
+      value: +1 Cuak x Punto
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: patosPorMejora
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoSinDinero
+      value: Te faltan Cuaks
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: segundosPorMejora
@@ -548,6 +556,14 @@ PrefabInstance:
       propertyPath: textoCoste
       value: 
       objectReference: {fileID: 1838590368}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoFeedback
+      value: +1 Duck
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoSinDinero
+      value: Te faltan Cuaks
+      objectReference: {fileID: 0}
     - target: {fileID: 4820166932510483822, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 387
@@ -724,8 +740,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1425522120952360170}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoFeedback
+      value: +5 Sec
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: patosPorMejora
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoSinDinero
+      value: Te faltan Cuaks
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: multiplicadorCoste

@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4606109518601344345}
   - component: {fileID: 1523836267973989405}
+  - component: {fileID: 7090256027707236721}
+  - component: {fileID: 757007829572221164}
   m_Layer: 0
   m_Name: cloud1_0
   m_TagString: Untagged
@@ -87,6 +89,87 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &7090256027707236721
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796382642088273383}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.34, y: 0.82}
+    newSize: {x: 1.34, y: 0.82}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.59999996, y: -0.35999998}
+      - {x: 0.66999996, y: -0.26999998}
+      - {x: 0.66999996, y: -0.07}
+      - {x: 0.65, y: -0.049999997}
+      - {x: 0.48999998, y: 0.08}
+      - {x: 0.48, y: 0.16}
+      - {x: 0.42999998, y: 0.21}
+      - {x: 0.17999999, y: 0.41}
+      - {x: -0.22, y: 0.41}
+      - {x: -0.25, y: 0.39}
+      - {x: -0.35, y: 0.25}
+      - {x: -0.45999998, y: 0.25}
+      - {x: -0.5, y: 0.24}
+      - {x: -0.66999996, y: 0.089999996}
+      - {x: -0.66999996, y: -0.13}
+      - {x: -0.64, y: -0.28}
+      - {x: -0.55, y: -0.34}
+      - {x: -0.37, y: -0.41}
+      - {x: -0.14999999, y: -0.41}
+      - {x: 0.04, y: -0.35}
+      - {x: 0.32, y: -0.41}
+      - {x: 0.42999998, y: -0.39999998}
+  m_UseDelaunayMesh: 0
+--- !u!114 &757007829572221164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796382642088273383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2597660020909836461
 GameObject:
   m_ObjectHideFlags: 0
@@ -131,6 +214,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3707745909970102157}
   - component: {fileID: 8337279955702256970}
+  - component: {fileID: 471917798022285173}
+  - component: {fileID: 6579994904150537035}
   m_Layer: 0
   m_Name: cloud1_0 (1)
   m_TagString: Untagged
@@ -208,6 +293,87 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &471917798022285173
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5062488571250895492}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.34, y: 0.82}
+    newSize: {x: 1.34, y: 0.82}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.59999996, y: -0.35999998}
+      - {x: 0.66999996, y: -0.26999998}
+      - {x: 0.66999996, y: -0.07}
+      - {x: 0.65, y: -0.049999997}
+      - {x: 0.48999998, y: 0.08}
+      - {x: 0.48, y: 0.16}
+      - {x: 0.42999998, y: 0.21}
+      - {x: 0.17999999, y: 0.41}
+      - {x: -0.22, y: 0.41}
+      - {x: -0.25, y: 0.39}
+      - {x: -0.35, y: 0.25}
+      - {x: -0.45999998, y: 0.25}
+      - {x: -0.5, y: 0.24}
+      - {x: -0.66999996, y: 0.089999996}
+      - {x: -0.66999996, y: -0.13}
+      - {x: -0.64, y: -0.28}
+      - {x: -0.55, y: -0.34}
+      - {x: -0.37, y: -0.41}
+      - {x: -0.14999999, y: -0.41}
+      - {x: 0.04, y: -0.35}
+      - {x: 0.32, y: -0.41}
+      - {x: 0.42999998, y: -0.39999998}
+  m_UseDelaunayMesh: 0
+--- !u!114 &6579994904150537035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5062488571250895492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &9153435968249334118
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,6 +384,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5596117033327861360}
   - component: {fileID: 1625209016989146995}
+  - component: {fileID: 7337827794869834274}
+  - component: {fileID: 4913867965732978835}
   m_Layer: 0
   m_Name: cloud2_0
   m_TagString: Untagged
@@ -295,3 +463,87 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &7337827794869834274
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9153435968249334118}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.41, y: 0.84}
+    newSize: {x: 1.41, y: 0.84}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.705, y: -0.17}
+      - {x: 0.705, y: -0.03}
+      - {x: 0.685, y: -0.01}
+      - {x: 0.465, y: 0.12}
+      - {x: 0.39499998, y: 0.22}
+      - {x: 0.36499998, y: 0.26}
+      - {x: 0.16499999, y: 0.25}
+      - {x: 0.055, y: 0.39}
+      - {x: -0.145, y: 0.42}
+      - {x: -0.325, y: 0.42}
+      - {x: -0.36499998, y: 0.37}
+      - {x: -0.375, y: 0.31}
+      - {x: -0.475, y: 0.01}
+      - {x: -0.685, y: -0.08}
+      - {x: -0.705, y: -0.099999994}
+      - {x: -0.705, y: -0.32999998}
+      - {x: -0.645, y: -0.38}
+      - {x: -0.60499996, y: -0.39}
+      - {x: -0.565, y: -0.39}
+      - {x: -0.345, y: -0.35}
+      - {x: -0.024999999, y: -0.42}
+      - {x: 0.265, y: -0.42}
+      - {x: 0.355, y: -0.41}
+      - {x: 0.60499996, y: -0.35999998}
+      - {x: 0.655, y: -0.31}
+  m_UseDelaunayMesh: 0
+--- !u!114 &4913867965732978835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9153435968249334118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2e96d81f757d74eb6c61488e225a71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 7723417465005967417}
   - component: {fileID: 995198418032943400}
   - component: {fileID: 2946757240131834493}
+  - component: {fileID: 3786645823045398101}
+  - component: {fileID: 4643107194887369556}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -76,7 +78,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nivel: {fileID: 11400000, guid: 08f74d1843871aa46b8bbb0af0214aa4, type: 2}
-  duracionPorDefecto: 5
   iniciarAlComenzar: 0
 --- !u!114 &7723417465005967417
 MonoBehaviour:
@@ -108,6 +109,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   alturaAparicion: -0.15
+  prefabPersonaje: {fileID: 0}
+  retrasoPersonaje: 1
+  segundosMinimosParaPersonaje: 5
 --- !u!114 &2946757240131834493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,3 +124,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e54ff46c7b3f33b41aaac2ea092b7409, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3786645823045398101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3007135746144040466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c58290ae62f43cc49acd73d289205964, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4643107194887369556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3007135746144040466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9d8e8cd10ff81045b40d04d78171122, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  agujeros:
+  - {fileID: 8132380567224771369, guid: 9457a65928f87244b948c0b181dd50a8, type: 3}
+  escalaAgujero: 1
+  rotacionAleatoria: 1
+  vidaAgujero: 5
+  duracionFundido: 5
+  digitos:
+  - {fileID: -1720544353644837661, guid: e89461b90c130ae42a5e76162ac3d228, type: 3}
+  - {fileID: 259160850125904931, guid: ef624955bb339844190933ef003fab9a, type: 3}
+  - {fileID: -4892906956149140653, guid: 4b832f22471423a45ab3d2fd5cf01fb8, type: 3}
+  - {fileID: -1863771579584921489, guid: aec8a89122a82a545b0b10e4ac33ce68, type: 3}
+  - {fileID: 6573296341624876742, guid: 8746e33d58dcfea44b194d9a4b2679c3, type: 3}
+  - {fileID: -4233514212150339998, guid: 0eaafcc1ec279d74d8abd2c04b26e996, type: 3}
+  - {fileID: 2501585988358326188, guid: 32fb71bff3b564847bd2f3c443938966, type: 3}
+  - {fileID: 3398986246229777060, guid: 5492d44a2b1030c4c9dd26111ec637d9, type: 3}
+  - {fileID: 6525226059849842182, guid: 164f487d8ebfbac41b56b668dcb8c6a9, type: 3}
+  - {fileID: -6587919031779848522, guid: 34d05f8310cfe3642bebc2f88b6e10fd, type: 3}
+  signoMas: {fileID: -5165328735869114467, guid: c304e293b2a882f45907c387265932e0, type: 3}
+  escalaNumeros: 1
+  separacionDigitos: 0.02
+  tamanoTexto: 4
+  colorTexto: {r: 1, g: 1, b: 1, a: 1}
+  fuente: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  velocidadSubida: 1
+  duracionFlotante: 1.2
+  margenEncima: 0.1
+  capaSorting: 
+  ordenSorting: 1000

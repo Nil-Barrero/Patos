@@ -6,20 +6,25 @@ using UnityEngine;
 public class BotonPlay : MonoBehaviour, IDisparable
 {
     private Collider2D col;
-    private SpriteRenderer[] visuales;
+    private bool? estabaVisible; // null = todavía no se ha aplicado
 
     private void Awake()
     {
         col = GetComponent<Collider2D>();
-        visuales = GetComponentsInChildren<SpriteRenderer>();
     }
 
     private void Update()
     {
         if (TiempoRonda.Instancia == null) return;
+
         bool visible = !TiempoRonda.Instancia.Activa;
+        if (estabaVisible == visible) return;
+        estabaVisible = visible;
+
+        // Se buscan los renderers en el momento del cambio para incluir también
+        // los que se hayan añadido después (por ejemplo los agujeros de bala).
         col.enabled = visible;
-        foreach (SpriteRenderer s in visuales) s.enabled = visible;
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) r.enabled = visible;
     }
 
     public void RecibirDisparo()

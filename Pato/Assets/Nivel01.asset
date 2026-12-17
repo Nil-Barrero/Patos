@@ -136,3 +136,28 @@ MonoBehaviour:
     pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
     fila: 5
     columna: 4
+  - tiempo: 3
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 5
+    columna: 1
+  - tiempo: 3
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 4
+    columna: 1
+  - tiempo: 3
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 1
+  - tiempo: 3
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 2
+    columna: 1
+  - tiempo: 3
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 1
+    columna: 1
+  - tiempo: 3
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 0
+    columna: 1
+  ordenPorFila: 0100000000000000fffffffffdfffffffbfffffff9ffffff
