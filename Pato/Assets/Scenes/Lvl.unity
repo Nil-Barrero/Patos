@@ -468,6 +468,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Play
       objectReference: {fileID: 0}
+    - target: {fileID: 4914523503856175564, guid: 13a4be3fa42acb841b2676f0e637ae30, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6153533243179343873, guid: 13a4be3fa42acb841b2676f0e637ae30, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1216,6 +1220,10 @@ PrefabInstance:
     - target: {fileID: 8887502935396311411, guid: 0b06c54a068810d4fa5f9b6318f6aa5c, type: 3}
       propertyPath: m_Name
       value: Cambio escena
+      objectReference: {fileID: 0}
+    - target: {fileID: 8887502935396311411, guid: 0b06c54a068810d4fa5f9b6318f6aa5c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

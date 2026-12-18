@@ -10,7 +10,7 @@ public class Puntuacion : MonoBehaviour
     public static Puntuacion Instancia { get; private set; }
 
     [Header("Puntos base por tipo de pato (orden del enum TipoPato)")]
-    [SerializeField] private int[] puntosPorTipo = { 1, 5, 3 };
+    [SerializeField] private int[] puntosPorTipo = { 1, 6, 3 };
 
     [Header("Conversión")]
     [SerializeField] private float dineroPorPunto = 1f;

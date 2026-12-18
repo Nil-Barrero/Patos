@@ -300,6 +300,10 @@ PrefabInstance:
       propertyPath: multiplicadorCoste
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: cuaksPorPuntoPorMejora
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4820166932510483822, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -302.06
