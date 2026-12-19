@@ -5,12 +5,16 @@ using UnityEngine.Serialization;
 
 // Lee los eventos del NivelData activo y genera cada pato en su momento y posición.
 // Solo se usan los primeros N patos de la lista: N = patosIniciales + mejoras compradas.
-// Cuando han desaparecido todos los patos que iban a salir (disparados o porque se han ido solos)
-// y todavía queda tiempo de ronda, aparece el personaje final. Si quedan pocos segundos, no sale
-// y la ronda acaba cuando se acabe el tiempo.
+// Cuando han desaparecido todos los patos que iban a salir (disparados o porque se han ido solos):
+//   - Si el nivel tiene boss y el jugador ha comprado su mejora, sale el boss.
+//   - Si no, y quedan más de X segundos de ronda, sale el personaje final.
 public class SpawnerPatos : MonoBehaviour
 {
     [SerializeField] private float alturaAparicion = -0.15f; // Fuera de pantalla, por debajo
+
+    [Header("Boss")]
+    [Tooltip("Segundos entre que sale el último pato y que aparece el boss.")]
+    [SerializeField] private float retrasoBoss = 1f;
 
     [Header("Personaje final")]
     [SerializeField] private PersonajeFinRonda prefabPersonaje;
@@ -29,6 +33,9 @@ public class SpawnerPatos : MonoBehaviour
     private int previstos;      // Patos que van a salir en esta ronda
     private int salidos;        // Patos que ya han salido de pantalla
     private bool vigilarFinal;
+    private bool hayBoss;       // El nivel tiene boss y el jugador lo ha desbloqueado
+    private bool bossPendiente;
+    private float esperaBoss;
     private bool personajePendiente;
     private float esperaPersonaje;
 
@@ -43,6 +50,19 @@ public class SpawnerPatos : MonoBehaviour
         if (!activa || eventos == null)
         {
             personajePendiente = false;
+            bossPendiente = false;
+            return;
+        }
+
+        // El boss sale con el reloj en marcha: tiene que derrotarlo antes de que se acabe el tiempo.
+        if (bossPendiente)
+        {
+            esperaBoss -= Time.deltaTime;
+            if (esperaBoss <= 0f)
+            {
+                bossPendiente = false;
+                GenerarBoss();
+            }
             return;
         }
 
@@ -88,6 +108,8 @@ public class SpawnerPatos : MonoBehaviour
         salidos = 0;
         previstos = 0;
         vigilarFinal = false;
+        hayBoss = false;
+        bossPendiente = false;
         personajePendiente = false;
 
         if (n == null) { eventos = null; return; }
@@ -98,7 +120,16 @@ public class SpawnerPatos : MonoBehaviour
         // Patos que de verdad saldrán: los que aparecen antes de que acabe el tiempo de esta ronda.
         float total = Mejoras.Instancia.DuracionTotal;
         previstos = eventos.Count(e => e.pato != null && e.pato.prefab != null && e.tiempo < total);
-        vigilarFinal = prefabPersonaje != null && !n.repetir && previstos > 0;
+
+        hayBoss = !n.repetir && n.boss != null && n.boss.prefab != null && Mejoras.Instancia.BossDesbloqueado(n);
+        vigilarFinal = !n.repetir && previstos > 0 && (hayBoss || prefabPersonaje != null);
+
+        // Sin patos que esperar, el boss sale directamente.
+        if (hayBoss && previstos == 0)
+        {
+            bossPendiente = true;
+            esperaBoss = retrasoBoss;
+        }
     }
 
     private void Generar(EventoSpawn e)
@@ -127,17 +158,38 @@ public class SpawnerPatos : MonoBehaviour
         salidos++;
         if (salidos < previstos) return; // Todavía quedan patos
 
-        // Ya no queda ninguno. Se decide ahora si sale el personaje.
+        // Ya no queda ninguno.
         vigilarFinal = false;
-        TiempoRonda tr = TiempoRonda.Instancia;
 
-        if (tr.Restante > segundosMinimosParaPersonaje)
+        // Con el boss desbloqueado sale él (y no el personaje).
+        if (hayBoss)
+        {
+            bossPendiente = true;
+            esperaBoss = retrasoBoss;
+            return;
+        }
+
+        // Si no, sale el personaje solo si quedan más de X segundos.
+        TiempoRonda tr = TiempoRonda.Instancia;
+        if (prefabPersonaje != null && tr.Restante > segundosMinimosParaPersonaje)
         {
             tr.Pausar(); // El reloj se para mientras sale y habla el personaje
             personajePendiente = true;
             esperaPersonaje = retrasoPersonaje;
         }
         // Si quedan pocos segundos no sale: la ronda acaba cuando se acabe el tiempo.
+    }
+
+    private void GenerarBoss()
+    {
+        BossData datos = nivel.boss;
+        Vector2 inicio = RejillaNivel.Posicion(nivel.bossFila, nivel.bossColumna);
+
+        Vector3 pos = Camera.main.ViewportToWorldPoint(new Vector3(inicio.x, alturaAparicion, 0f));
+        pos.z = 0f;
+
+        Boss boss = Instantiate(datos.prefab, pos, Quaternion.identity);
+        boss.Inicializar(datos, inicio, nivel.OrdenFila(nivel.bossFila));
     }
 
     private void GenerarPersonaje()

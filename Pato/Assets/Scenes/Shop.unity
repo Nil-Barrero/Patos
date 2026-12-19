@@ -274,7 +274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: costeBase
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: textoCoste
@@ -298,7 +298,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: multiplicadorCoste
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: cuaksPorPuntoPorMejora
@@ -328,6 +328,167 @@ PrefabInstance:
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 173049837581892254, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
   m_PrefabInstance: {fileID: 610413930}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &1372239032
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 20.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 2.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -2.5784369
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1511324525305138999, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1731167742808536277, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_text
+      value: 'Boss
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: accion
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: costeBase
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoCoste
+      value: 
+      objectReference: {fileID: 1372239033}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoFeedback
+      value: Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: patosPorMejora
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: textoSinDinero
+      value: Te faltan Cuaks
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: segundosPorMejora
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: multiplicadorCoste
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: cuaksPorPuntoPorMejora
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4820166932510483822, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -302.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 4820166932510483822, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -426.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7193020242034402073, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      propertyPath: m_Name
+      value: Mejora (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7193020242034402073, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+--- !u!114 &1372239033 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 173049837581892254, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
+  m_PrefabInstance: {fileID: 1372239032}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -737,7 +898,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: costeBase
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 3341894503969601044, guid: 750e04732aaa6f1478fa3789df0556a9, type: 3}
       propertyPath: textoCoste
@@ -1230,3 +1391,4 @@ SceneRoots:
   - {fileID: 1863534502515524595}
   - {fileID: 2920831656995930637}
   - {fileID: 610413930}
+  - {fileID: 1372239032}

@@ -69,7 +69,7 @@ public class Disparo : MonoBehaviour
         // Agujero de bala en el punto del impacto (los patos se lo llevan consigo)
         if (FeedbackDisparo.Instancia != null && colisionElegida != null)
         {
-            bool esPato = colisionElegida.GetComponent<Pato>() != null;
+            bool esPato = colisionElegida.GetComponent<Pato>() != null || colisionElegida.GetComponent<Boss>() != null;
             FeedbackDisparo.Instancia.AgujeroDeBala(posicion, colisionElegida.transform, esPato);
         }
     }

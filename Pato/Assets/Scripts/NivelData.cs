@@ -26,6 +26,11 @@ public class NivelData : ScriptableObject
     public bool repetir = false;         // Repite los patos en bucle (en ese caso no sale el personaje final)
     public List<EventoSpawn> eventos = new List<EventoSpawn>();
 
+    // Boss del nivel (opcional). Sale cuando han desaparecido todos los patos, si el jugador ha comprado su mejora.
+    public BossData boss;
+    public int bossFila = 3;
+    public int bossColumna = 2;
+
     // Orden en la capa (Sorting Order) de los patos según la fila donde salen.
     // Posición 0 = fila 0 (frente). Mayor número = se dibuja más delante. Se edita en el editor de niveles.
     public int[] ordenPorFila = new int[0];

@@ -10,19 +10,25 @@ using UnityEngine;
 public class EditorNiveles : EditorWindow
 {
     private const float AspectoVista = 16f / 9f;
-    private static readonly string[] Pestanas = { "Creador de patos", "Creador de niveles" };
+    private static readonly string[] Pestanas = { "Creador de patos", "Creador de bosses", "Creador de niveles" };
 
     private int pestana;
     private List<PatoData> patos = new List<PatoData>();
+    private List<BossData> bosses = new List<BossData>();
 
     [MenuItem("Herramientas/Editor de Niveles")]
     public static void Abrir() => GetWindow<EditorNiveles>("Editor de Niveles");
 
-    private void OnEnable() => RefrescarPatos();
+    private void OnEnable()
+    {
+        RefrescarPatos();
+        RefrescarBosses();
+    }
 
     private void OnProjectChange()
     {
         RefrescarPatos();
+        RefrescarBosses();
         Repaint();
     }
 
@@ -30,6 +36,7 @@ public class EditorNiveles : EditorWindow
     {
         if (nivel != null) EditorUtility.SetDirty(nivel);
         if (patoSel != null) EditorUtility.SetDirty(patoSel);
+        if (bossSel != null) EditorUtility.SetDirty(bossSel);
         AssetDatabase.SaveAssets();
     }
 
@@ -39,6 +46,7 @@ public class EditorNiveles : EditorWindow
         EditorGUILayout.Space();
 
         if (pestana == 0) DibujarPestanaPatos();
+        else if (pestana == 1) DibujarPestanaBosses();
         else DibujarPestanaNiveles();
     }
 
@@ -277,6 +285,446 @@ public class EditorNiveles : EditorWindow
         }
     }
 
+    // ---------- Pestaña: Creador de bosses ----------
+    private BossData bossSel;
+    private Vector2 scrollBoss;
+    private Vector2 scrollListaBosses;
+    private bool mostrarBoss = true;
+
+    private void RefrescarBosses()
+    {
+        bosses = AssetDatabase.FindAssets("t:BossData")
+            .Select(g => AssetDatabase.LoadAssetAtPath<BossData>(AssetDatabase.GUIDToAssetPath(g)))
+            .Where(b => b != null)
+            .OrderBy(b => NombreDeBoss(b))
+            .ToList();
+    }
+
+    private static string NombreDeBoss(BossData b)
+    {
+        if (b == null) return "(sin boss)";
+        return string.IsNullOrEmpty(b.nombre) ? b.name : b.nombre;
+    }
+
+    private void DibujarPestanaBosses()
+    {
+        EditorGUILayout.BeginHorizontal();
+        if (GUILayout.Button("Nuevo boss")) CrearBoss();
+        EditorGUI.BeginDisabledGroup(bossSel == null);
+        if (GUILayout.Button("Duplicar")) DuplicarBoss();
+        EditorGUI.EndDisabledGroup();
+        if (GUILayout.Button("Actualizar lista")) RefrescarBosses();
+        EditorGUILayout.EndHorizontal();
+
+        EditorGUILayout.LabelField("Bosses creados (" + bosses.Count + ")", EditorStyles.boldLabel);
+        scrollListaBosses = EditorGUILayout.BeginScrollView(scrollListaBosses, GUILayout.Height(90f));
+        Color fondo = GUI.backgroundColor;
+        foreach (BossData item in bosses)
+        {
+            GUI.backgroundColor = item == bossSel ? new Color(0.5f, 0.8f, 1f) : fondo;
+            if (GUILayout.Button(NombreDeBoss(item), EditorStyles.miniButtonLeft))
+            {
+                bossSel = item;
+                GUI.FocusControl(null);
+            }
+        }
+        GUI.backgroundColor = fondo;
+        EditorGUILayout.EndScrollView();
+
+        if (bossSel == null)
+        {
+            EditorGUILayout.HelpBox("Selecciona un boss de la lista o crea uno nuevo.", MessageType.Info);
+            return;
+        }
+
+        BossData b = bossSel;
+        Undo.RecordObject(b, "Editar boss");
+        EditorGUI.BeginChangeCheck();
+        scrollBoss = EditorGUILayout.BeginScrollView(scrollBoss);
+
+        EditorGUILayout.Space();
+
+        // Nombre: se aplica al pulsar Enter o al salir del campo, y también renombra el archivo.
+        string nombreNuevo = EditorGUILayout.DelayedTextField("Nombre", b.nombre);
+        if (nombreNuevo != b.nombre)
+        {
+            b.nombre = nombreNuevo;
+            RenombrarArchivoBoss(b);
+        }
+
+        b.nombreMejora = EditorGUILayout.TextField(new GUIContent("Nombre de la mejora",
+            "Nombre especial que aparece en la mejora que desbloquea a este boss."), b.nombreMejora);
+        b.prefab = (Boss)EditorGUILayout.ObjectField("Prefab del boss", b.prefab, typeof(Boss), false);
+        b.flipSprite = EditorGUILayout.Toggle("Girar sprite (flip)", b.flipSprite);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Combate", EditorStyles.boldLabel);
+        b.vidas = Mathf.Max(1, EditorGUILayout.IntField("Vidas (disparos para derrotarlo)", b.vidas));
+        b.puntos = Mathf.Max(0, EditorGUILayout.IntField("Puntos al derrotarlo", b.puntos));
+        b.velocidadDerrota = EditorGUILayout.Slider("Velocidad al irse (derrota)", b.velocidadDerrota, 0.1f, 5f);
+
+        DibujarMovimientoBoss(b);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Capa de dibujado", EditorStyles.boldLabel);
+        b.capaSorting = PopupCapa(b.capaSorting);
+        b.ordenEnCapa = EditorGUILayout.IntField("Orden extra en la capa", b.ordenEnCapa);
+
+        EditorGUILayout.HelpBox("Si quieres un boss con un movimiento totalmente distinto al del circuito, crea un script " +
+            "que herede de Boss y sobrescribe ActualizarMovimiento().", MessageType.None);
+
+        EditorGUILayout.EndScrollView();
+        if (EditorGUI.EndChangeCheck())
+        {
+            EditorUtility.SetDirty(b);
+            Repaint();
+        }
+    }
+
+    // ---------- Circuito de movimiento del boss ----------
+    private int tipoMovSel; // 0 = Horizontal, 1 = Voltereta, 2 = Descenso
+    private GUIStyle estiloCircuito;
+
+    private static string NombreTipoMov(TipoMovimientoBoss t)
+    {
+        switch (t)
+        {
+            case TipoMovimientoBoss.Horizontal: return "Horizontal";
+            case TipoMovimientoBoss.Voltereta: return "Voltereta";
+            default: return "Bajar y subir";
+        }
+    }
+
+    // Reglas para elegir el destino de cada movimiento
+    private static bool CasillaValidaCircuito(int tipo, int fila, int columna, int filaActual, int columnaActual)
+    {
+        switch ((TipoMovimientoBoss)tipo)
+        {
+            case TipoMovimientoBoss.Horizontal: return fila == filaActual && columna != columnaActual; // Misma fila
+            case TipoMovimientoBoss.Voltereta: return fila != filaActual;                              // Cambia de fila
+            default: return true;                                                                       // Descenso: cualquiera
+        }
+    }
+
+    private void DibujarMovimientoBoss(BossData b)
+    {
+        if (b.circuito == null) b.circuito = new List<PasoBoss>();
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Movimiento", EditorStyles.boldLabel);
+        b.velocidadMovimiento = EditorGUILayout.Slider("Velocidad horizontal", b.velocidadMovimiento, 0.05f, 2f);
+        b.pausaEntrePasos = EditorGUILayout.Slider("Pausa entre movimientos (s)", b.pausaEntrePasos, 0f, 3f);
+        b.duracionVoltereta = EditorGUILayout.Slider("Duración de la voltereta (s)", b.duracionVoltereta, 0.2f, 3f);
+        b.alturaVoltereta = EditorGUILayout.Slider("Altura del salto", b.alturaVoltereta, 0f, 0.5f);
+        b.vueltasVoltereta = Mathf.Max(1, EditorGUILayout.IntField("Vueltas en la voltereta", b.vueltasVoltereta));
+        b.pausaOculto = EditorGUILayout.Slider("Tiempo escondido al bajar (s)", b.pausaOculto, 0f, 3f);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Circuito", EditorStyles.boldLabel);
+
+        string[] nombresFilas = new string[RejillaNivel.Filas];
+        for (int f = 0; f < nombresFilas.Length; f++) nombresFilas[f] = RejillaNivel.NombreFila(f);
+        string[] nombresCols = new string[RejillaNivel.Columnas];
+        for (int c = 0; c < nombresCols.Length; c++) nombresCols[c] = RejillaNivel.NombreColumna(c);
+
+        b.inicioFila = EditorGUILayout.Popup("Casilla inicial: fila", Mathf.Clamp(b.inicioFila, 0, nombresFilas.Length - 1), nombresFilas);
+        b.inicioColumna = EditorGUILayout.Popup("Casilla inicial: columna", Mathf.Clamp(b.inicioColumna, 0, nombresCols.Length - 1), nombresCols);
+        EditorGUILayout.HelpBox("La casilla real de salida se elige en el nivel. Esta solo sirve de referencia para dibujar y comprobar el circuito.", MessageType.None);
+
+        tipoMovSel = GUILayout.Toolbar(tipoMovSel, new[] { "1  Horizontal", "2  Voltereta", "3  Bajar y subir" }, GUILayout.Height(24f));
+        EditorGUILayout.HelpBox(
+            tipoMovSel == 0 ? "Horizontal: elige una casilla de la MISMA fila. Se mueve hasta ella y frena." :
+            tipoMovSel == 1 ? "Voltereta: elige una casilla de OTRA fila. Salta dando una vuelta hasta ella." :
+                              "Bajar y subir: elige cualquier casilla. Baja hasta salir de pantalla, cambia escondido y sube en ella.",
+            MessageType.None);
+
+        DibujarCircuito(b);
+
+        // Botones y lista de pasos
+        EditorGUILayout.BeginHorizontal();
+        EditorGUI.BeginDisabledGroup(b.circuito.Count == 0);
+        if (GUILayout.Button("Deshacer último paso")) b.circuito.RemoveAt(b.circuito.Count - 1);
+        if (GUILayout.Button("Borrar circuito")) b.circuito.Clear();
+        EditorGUI.EndDisabledGroup();
+        EditorGUILayout.EndHorizontal();
+
+        int quitar = -1;
+        for (int i = 0; i < b.circuito.Count; i++)
+        {
+            PasoBoss p = b.circuito[i];
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField((i + 1) + ".  " + NombreTipoMov(p.tipo) + "   ->   " +
+                RejillaNivel.NombreFila(p.fila) + " / " + RejillaNivel.NombreColumna(p.columna));
+            if (GUILayout.Button("X", GUILayout.Width(24f))) quitar = i;
+            EditorGUILayout.EndHorizontal();
+        }
+        if (quitar >= 0) b.circuito.RemoveAt(quitar);
+
+        if (b.circuito.Count == 0)
+        {
+            EditorGUILayout.HelpBox("Sin pasos: el boss se queda quieto en su casilla.", MessageType.Info);
+        }
+        else
+        {
+            PasoBoss ultimo = b.circuito[b.circuito.Count - 1];
+            if (ultimo.fila != b.inicioFila || ultimo.columna != b.inicioColumna)
+                EditorGUILayout.HelpBox("El circuito no acaba en la casilla inicial (" + RejillaNivel.NombreFila(b.inicioFila) + " / " +
+                    RejillaNivel.NombreColumna(b.inicioColumna) + "). Al terminar vuelve a empezar desde donde esté, " +
+                    "así que el bucle no será continuo.", MessageType.Warning);
+        }
+    }
+
+    // Cuadrícula igual a la del mapa del nivel, para dibujar el circuito con clicks.
+    private void DibujarCircuito(BossData b)
+    {
+        if (estiloCircuito == null)
+        {
+            estiloCircuito = new GUIStyle(EditorStyles.miniLabel);
+            estiloCircuito.alignment = TextAnchor.MiddleCenter;
+            estiloCircuito.clipping = TextClipping.Clip;
+            estiloCircuito.fontStyle = FontStyle.Bold;
+            estiloCircuito.normal.textColor = Color.white;
+        }
+
+        const float margen = 150f;
+        Rect r = ReservarVista(margen);
+        EditorGUI.DrawRect(r, new Color(0.12f, 0.15f, 0.22f));
+
+        int filas = RejillaNivel.Filas;
+        int cols = RejillaNivel.Columnas;
+        float cw = Mathf.Min(r.width / cols * 0.8f, 90f);
+        float ch = Mathf.Min(r.height / filas * 0.75f, 32f);
+
+        // Dónde está ahora el boss al final del circuito dibujado
+        int filaAct = b.inicioFila, colAct = b.inicioColumna;
+        if (b.circuito.Count > 0)
+        {
+            filaAct = b.circuito[b.circuito.Count - 1].fila;
+            colAct = b.circuito[b.circuito.Count - 1].columna;
+        }
+
+        // Etiquetas de fila y de columna
+        for (int f = 0; f < filas; f++)
+        {
+            Vector2 centroFila = AGui(r, RejillaNivel.Posicion(f, 0));
+            Handles.color = new Color(1f, 1f, 1f, 0.07f);
+            Handles.DrawLine(new Vector3(r.x, centroFila.y), new Vector3(r.xMax, centroFila.y));
+            GUI.Label(new Rect(r.x - margen, centroFila.y - 9f, margen - 4f, 18f),
+                RejillaNivel.NombreFila(f) + "  y " + RejillaNivel.Posicion(f, 0).y.ToString("0.00"), EditorStyles.miniLabel);
+        }
+        for (int c = 0; c < cols; c++)
+        {
+            Vector2 centroCol = AGui(r, RejillaNivel.Posicion(0, c));
+            GUI.Label(new Rect(centroCol.x - 40f, r.yMax - 15f, 80f, 14f),
+                "C" + c + "  x " + RejillaNivel.Posicion(0, c).x.ToString("0.00"), estiloCircuito);
+        }
+
+        // Casillas
+        Rect[,] casillas = new Rect[filas, cols];
+        for (int f = 0; f < filas; f++)
+        {
+            for (int c = 0; c < cols; c++)
+            {
+                Vector2 centro = AGui(r, RejillaNivel.Posicion(f, c));
+                Rect cas = new Rect(centro.x - cw / 2f, centro.y - ch / 2f, cw, ch);
+                casillas[f, c] = cas;
+
+                bool valida = CasillaValidaCircuito(tipoMovSel, f, c, filaAct, colAct);
+                bool esInicio = f == b.inicioFila && c == b.inicioColumna;
+                bool esActual = f == filaAct && c == colAct;
+
+                Color relleno = new Color(1f, 1f, 1f, valida ? 0.14f : 0.03f);
+                Color borde = esActual ? new Color(1f, 0.9f, 0.2f)
+                            : esInicio ? new Color(0.3f, 1f, 0.4f)
+                            : new Color(1f, 1f, 1f, valida ? 0.3f : 0.1f);
+                Handles.DrawSolidRectangleWithOutline(cas, relleno, borde);
+
+                if (esInicio && esActual) GUI.Label(cas, "INICIO\nAQUÍ", estiloCircuito);
+                else if (esInicio) GUI.Label(cas, "INICIO", estiloCircuito);
+                else if (esActual) GUI.Label(cas, "AQUÍ", estiloCircuito);
+            }
+        }
+
+        // Circuito dibujado
+        int[,] visitas = new int[filas, cols];
+        int pf = b.inicioFila, pc = b.inicioColumna;
+        for (int i = 0; i < b.circuito.Count; i++)
+        {
+            PasoBoss p = b.circuito[i];
+            Vector2 a = AGui(r, RejillaNivel.Posicion(pf, pc));
+            Vector2 z = AGui(r, RejillaNivel.Posicion(p.fila, p.columna));
+            DibujarTramo(r, a, z, p.tipo);
+
+            int n = visitas[p.fila, p.columna]++;
+            GUI.Label(new Rect(z.x + 4f + n * 14f, z.y - 20f, 24f, 16f), (i + 1).ToString(), estiloCircuito);
+
+            pf = p.fila;
+            pc = p.columna;
+        }
+
+        // Click en una casilla: añade un paso con el movimiento elegido
+        Event ev = Event.current;
+        if (ev.type == EventType.MouseDown && ev.button == 0 && r.Contains(ev.mousePosition))
+        {
+            for (int f = 0; f < filas; f++)
+            {
+                for (int c = 0; c < cols; c++)
+                {
+                    if (!casillas[f, c].Contains(ev.mousePosition)) continue;
+                    if (!CasillaValidaCircuito(tipoMovSel, f, c, filaAct, colAct)) return;
+
+                    b.circuito.Add(new PasoBoss { tipo = (TipoMovimientoBoss)tipoMovSel, fila = f, columna = c });
+                    ev.Use();
+                    EditorUtility.SetDirty(b);
+                    Repaint();
+                    GUIUtility.ExitGUI(); // La lista de pasos ha crecido: se corta este pase para que el diseño no se descuadre
+                    return;
+                }
+            }
+        }
+    }
+
+    private static void DibujarTramo(Rect r, Vector2 a, Vector2 z, TipoMovimientoBoss tipo)
+    {
+        switch (tipo)
+        {
+            case TipoMovimientoBoss.Horizontal:
+                Handles.color = Color.white;
+                Handles.DrawAAPolyLine(3f, (Vector3)a, (Vector3)z);
+                break;
+
+            case TipoMovimientoBoss.Voltereta:
+                {
+                    Handles.color = new Color(1f, 0.6f, 0.1f);
+                    List<Vector3> puntos = new List<Vector3>();
+                    for (float u = 0f; u <= 1.001f; u += 0.05f)
+                    {
+                        Vector2 p = Vector2.Lerp(a, z, u);
+                        p.y -= 28f * 4f * u * (1f - u); // El salto va hacia arriba en pantalla
+                        puntos.Add(p);
+                    }
+                    Handles.DrawAAPolyLine(3f, puntos.ToArray());
+                    break;
+                }
+
+            default: // Bajar y subir: baja por el borde inferior, cambia escondido y sube
+                {
+                    Handles.color = new Color(0.3f, 0.8f, 1f);
+                    Vector3 abajoA = new Vector3(a.x, r.yMax, 0f);
+                    Vector3 abajoZ = new Vector3(z.x, r.yMax, 0f);
+                    Handles.DrawDottedLine((Vector3)a, abajoA, 4f);
+                    if (Mathf.Abs(a.x - z.x) > 1f) Handles.DrawDottedLine(abajoA, abajoZ, 2f);
+                    Handles.DrawDottedLine(abajoZ, (Vector3)z, 4f);
+                    break;
+                }
+        }
+        EditorGUI.DrawRect(new Rect(z.x - 3f, z.y - 3f, 6f, 6f), Handles.color);
+    }
+
+    private void RenombrarArchivoBoss(BossData b)
+    {
+        string nombre = b.nombre;
+        EditorApplication.delayCall += () =>
+        {
+            if (b == null || string.IsNullOrWhiteSpace(nombre)) return;
+
+            foreach (char c in System.IO.Path.GetInvalidFileNameChars())
+                nombre = nombre.Replace(c.ToString(), "");
+
+            string ruta = AssetDatabase.GetAssetPath(b);
+            if (string.IsNullOrEmpty(ruta) || nombre == b.name) return;
+
+            EditorUtility.SetDirty(b);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.RenameAsset(ruta, nombre); // Si ya existe un archivo con ese nombre, no hace nada
+            RefrescarBosses();
+            Repaint();
+        };
+    }
+
+    private void CrearBoss()
+    {
+        string ruta = EditorUtility.SaveFilePanelInProject("Nuevo boss", "Boss", "asset", "Dónde guardar el boss");
+        if (string.IsNullOrEmpty(ruta)) return;
+
+        BossData nuevo = CreateInstance<BossData>();
+        nuevo.nombre = System.IO.Path.GetFileNameWithoutExtension(ruta);
+        nuevo.nombreMejora = nuevo.nombre;
+        AssetDatabase.CreateAsset(nuevo, ruta);
+        AssetDatabase.SaveAssets();
+        RefrescarBosses();
+        bossSel = nuevo;
+        GUI.FocusControl(null);
+    }
+
+    private void DuplicarBoss()
+    {
+        string ruta = AssetDatabase.GetAssetPath(bossSel);
+        string nueva = AssetDatabase.GenerateUniqueAssetPath(ruta);
+        if (!AssetDatabase.CopyAsset(ruta, nueva)) return;
+
+        AssetDatabase.SaveAssets();
+        RefrescarBosses();
+        BossData copia = AssetDatabase.LoadAssetAtPath<BossData>(nueva);
+        if (copia != null)
+        {
+            copia.nombre = copia.name;
+            EditorUtility.SetDirty(copia);
+            bossSel = copia;
+            GUI.FocusControl(null);
+        }
+    }
+
+    // ---------- Boss del nivel (en la pestaña de niveles) ----------
+    private void DibujarBossNivel()
+    {
+        EditorGUILayout.Space();
+        mostrarBoss = EditorGUILayout.Foldout(mostrarBoss, "Boss del nivel", true);
+        if (!mostrarBoss) return;
+
+        EditorGUI.indentLevel++;
+        BossData anterior = nivel.boss;
+        nivel.boss = (BossData)EditorGUILayout.ObjectField("Boss", nivel.boss, typeof(BossData), false);
+        if (nivel.boss != null && nivel.boss != anterior)
+        {
+            // Por comodidad: al elegir un boss, su casilla inicial de referencia pasa a ser la de salida (se puede cambiar).
+            nivel.bossFila = nivel.boss.inicioFila;
+            nivel.bossColumna = nivel.boss.inicioColumna;
+        }
+
+        if (nivel.boss == null)
+        {
+            EditorGUILayout.HelpBox("Este nivel no tiene boss. Créalos en la pestaña 'Creador de bosses' y arrastra uno aquí.", MessageType.None);
+        }
+        else
+        {
+            string[] filas = new string[RejillaNivel.Filas];
+            for (int f = 0; f < filas.Length; f++)
+                filas[f] = RejillaNivel.NombreFila(f) + "  (y " + RejillaNivel.Posicion(f, 0).y.ToString("0.00") + ")";
+            string[] columnas = new string[RejillaNivel.Columnas];
+            for (int c = 0; c < columnas.Length; c++)
+                columnas[c] = RejillaNivel.NombreColumna(c) + "  (x " + RejillaNivel.Posicion(0, c).x.ToString("0.00") + ")";
+
+            nivel.bossFila = EditorGUILayout.Popup("Fila de salida", Mathf.Clamp(nivel.bossFila, 0, filas.Length - 1), filas);
+            nivel.bossColumna = EditorGUILayout.Popup("Columna de salida", Mathf.Clamp(nivel.bossColumna, 0, columnas.Length - 1), columnas);
+
+            if (nivel.boss.circuito != null && nivel.boss.circuito.Count > 0)
+            {
+                PasoBoss ultimo = nivel.boss.circuito[nivel.boss.circuito.Count - 1];
+                if (ultimo.fila != nivel.bossFila || ultimo.columna != nivel.bossColumna)
+                    EditorGUILayout.HelpBox("El circuito de este boss termina en " + RejillaNivel.NombreFila(ultimo.fila) + " / " +
+                        RejillaNivel.NombreColumna(ultimo.columna) + ", pero en este nivel sale de " + RejillaNivel.NombreFila(nivel.bossFila) +
+                        " / " + RejillaNivel.NombreColumna(nivel.bossColumna) + ". Para que el bucle sea continuo deberían coincidir.",
+                        MessageType.Warning);
+            }
+
+            string nombreMejora = string.IsNullOrEmpty(nivel.boss.nombreMejora) ? nivel.boss.nombre : nivel.boss.nombreMejora;
+            EditorGUILayout.HelpBox("Sale cuando han desaparecido todos los patos, si el jugador ha comprado la mejora '" + nombreMejora +
+                "'. Esa mejora solo se ofrece cuando ya se han conseguido todos los patos del nivel (" + nivel.eventos.Count + ").", MessageType.None);
+        }
+        EditorGUI.indentLevel--;
+    }
+
     private NivelData nivel;
     private int seleccionado = -1;
     private PatoData patoColocar;
@@ -320,6 +768,7 @@ public class EditorNiveles : EditorWindow
         DibujarBotonesNivel();
         DibujarListaEventos();
         DibujarPropiedadesEvento();
+        DibujarBossNivel();
         DibujarAvisos();
 
         EditorGUILayout.EndScrollView();
@@ -415,6 +864,14 @@ public class EditorNiveles : EditorWindow
 
                 if (n == 1) GUI.Label(cas, NombreDe(primero.pato) + "\n" + primero.tiempo.ToString("0.#") + "s", estiloCasilla);
                 else if (n > 1) GUI.Label(cas, n + " patos", estiloCasilla);
+
+                // Casilla de salida del boss
+                if (nivel.boss != null && nivel.bossFila == f && nivel.bossColumna == c)
+                {
+                    Handles.DrawSolidRectangleWithOutline(new Rect(cas.x - 2f, cas.y - 2f, cas.width + 4f, cas.height + 4f),
+                        Color.clear, new Color(1f, 0.6f, 0.1f));
+                    if (n == 0) GUI.Label(cas, "BOSS", estiloCasilla);
+                }
             }
         }
 
@@ -444,9 +901,11 @@ public class EditorNiveles : EditorWindow
                 {
                     if (!casillas[f, c].Contains(ev.mousePosition)) continue;
                     ClickCasilla(f, c);
-                    GUI.changed = true;
                     ev.Use();
+                    OrdenarManteniendoSeleccion();
+                    EditorUtility.SetDirty(nivel);
                     Repaint();
+                    GUIUtility.ExitGUI(); // La lista de patos ha cambiado: se corta este pase para que el diseño no se descuadre
                     return;
                 }
             }
@@ -551,6 +1010,9 @@ public class EditorNiveles : EditorWindow
             copia.tiempo = Mathf.Min(nivel.duracion, copia.tiempo + 1f);
             nivel.eventos.Add(copia);
             seleccionado = nivel.eventos.Count - 1;
+            OrdenarManteniendoSeleccion();
+            EditorUtility.SetDirty(nivel);
+            GUIUtility.ExitGUI();
         }
         if (GUILayout.Button("Eliminar"))
         {
@@ -612,6 +1074,9 @@ public class EditorNiveles : EditorWindow
     private void DibujarAvisos()
     {
         EditorGUILayout.Space();
+
+        if (nivel.boss != null && nivel.boss.prefab == null)
+            EditorGUILayout.HelpBox("El boss del nivel no tiene prefab asignado: no saldrá.", MessageType.Warning);
 
         if (nivel.eventos.Any(x => x.pato == null || x.pato.prefab == null))
             EditorGUILayout.HelpBox("Hay patos sin pato asignado o cuyo pato no tiene prefab: no saldrán.", MessageType.Warning);

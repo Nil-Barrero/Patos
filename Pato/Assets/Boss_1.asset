@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30206d9ff6c7a1845b4e850838166ad1, type: 3}
+  m_Name: Boss_1
+  m_EditorClassIdentifier: 
+  nombre: Boss_1
+  nombreMejora: "Espia \xBFPato?"
+  prefab: {fileID: 2556613365555849653, guid: 5b2ea95bf104855418c01abb905edf5f, type: 3}
+  flipSprite: 0
+  vidas: 5
+  puntos: 100
+  velocidadDerrota: 0.5
+  velocidadMovimiento: 0.5
+  pausaEntrePasos: 0.2
+  duracionVoltereta: 0.8
+  alturaVoltereta: 0.12
+  vueltasVoltereta: 1
+  pausaOculto: 0.5
+  inicioFila: 3
+  inicioColumna: 2
+  circuito:
+  - tipo: 1
+    fila: 2
+    columna: 1
+  - tipo: 1
+    fila: 1
+    columna: 2
+  - tipo: 2
+    fila: 4
+    columna: 3
+  - tipo: 0
+    fila: 4
+    columna: 0
+  - tipo: 2
+    fila: 0
+    columna: 4
+  - tipo: 1
+    fila: 1
+    columna: 3
+  - tipo: 1
+    fila: 2
+    columna: 2
+  - tipo: 1
+    fila: 3
+    columna: 1
+  - tipo: 0
+    fila: 3
+    columna: 4
+  - tipo: 2
+    fila: 1
+    columna: 0
+  - tipo: 1
+    fila: 0
+    columna: 1
+  - tipo: 0
+    fila: 0
+    columna: 2
+  - tipo: 1
+    fila: 1
+    columna: 3
+  - tipo: 2
+    fila: 4
+    columna: 1
+  - tipo: 0
+    fila: 4
+    columna: 2
+  - tipo: 1
+    fila: 5
+    columna: 3
+  - tipo: 1
+    fila: 4
+    columna: 4
+  - tipo: 1
+    fila: 3
+    columna: 3
+  - tipo: 0
+    fila: 3
+    columna: 0
+  - tipo: 2
+    fila: 0
+    columna: 0
+  - tipo: 2
+    fila: 2
+    columna: 0
+  - tipo: 2
+    fila: 2
+    columna: 3
+  - tipo: 1
+    fila: 3
+    columna: 2
+  capaSorting: 
+  ordenEnCapa: 0

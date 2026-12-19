@@ -11,7 +11,8 @@ public class Incremental : MonoBehaviour, IDisparable
     {
         MasTiempo = 3,          // +segundosPorMejora a la duración del nivel
         MasDineroPorPunto = 4,  // +cuaksPorPuntoPorMejora Cuaks por cada punto
-        MasPatosNivel = 5       // +patosPorMejora patos más en el nivel
+        MasPatosNivel = 5,      // +patosPorMejora patos más en el nivel
+        Boss = 6                // Desbloquea el boss del nivel. Solo aparece cuando ya se tienen todos los patos
     }
 
     [SerializeField] private Accion accion = Accion.MasTiempo;
@@ -24,7 +25,12 @@ public class Incremental : MonoBehaviour, IDisparable
     [Header("Texto del coste")]
     [SerializeField] private TMP_Text textoCoste;
     [SerializeField] private string formatoCoste = "{0} Cuaks";
-    [SerializeField] private string textoMaximo = "MAX";
+    [SerializeField] private string textoMaximo = "MAX"; // También se usa cuando el boss ya está desbloqueado
+
+    [Header("Solo para la mejora del Boss")]
+    [Tooltip("Muestra el nombre especial del boss del nivel.")]
+    [SerializeField] private TMP_Text textoNombre;
+    [SerializeField] private string formatoNombre = "{0}";
 
     [Header("Feedback al disparar")]
     [Tooltip("Texto que sale al comprar. Vacío = uno automático según la acción (por ejemplo \"+5 segundos\").")]
@@ -32,10 +38,21 @@ public class Incremental : MonoBehaviour, IDisparable
     [Tooltip("Opcional: texto que sale si no hay Cuaks suficientes. Vacío = no sale nada.")]
     [SerializeField] private string textoSinDinero = "";
 
-    private string Id => accion.ToString(); // Las compras se guardan por acción en Mejoras (persisten entre escenas)
+    private Collider2D col;
+    private bool? estabaVisible; // Solo se usa en la mejora del boss
+
+    // Las compras se guardan por acción en Mejoras (persisten entre escenas). El boss se guarda por nivel.
+    private string Id => accion == Accion.Boss
+        ? Mejoras.IdBoss(Mejoras.Instancia.NivelActual)
+        : accion.ToString();
 
     public int CosteActual =>
         Mathf.RoundToInt(costeBase + (multiplicadorCoste * Mejoras.Instancia.ObtenerCompras(Id)));
+
+    private void Awake()
+    {
+        col = GetComponent<Collider2D>();
+    }
 
     private void Start()
     {
@@ -68,6 +85,8 @@ public class Incremental : MonoBehaviour, IDisparable
             case Accion.MasPatosNivel:
                 Mejoras.Instancia.SumarPatos(patosPorMejora);
                 break;
+            case Accion.Boss:
+                break; // Se desbloquea al registrar la compra (Id = boss de este nivel)
         }
 
         Mejoras.Instancia.RegistrarCompra(Id); // Sube el coste y refresca los textos
@@ -78,6 +97,10 @@ public class Incremental : MonoBehaviour, IDisparable
     private bool PuedeComprar()
     {
         NivelData n = Mejoras.Instancia.NivelActual;
+
+        if (accion == Accion.Boss)
+            return n != null && n.boss != null && Mejoras.Instancia.TodosLosPatos && !Mejoras.Instancia.BossDesbloqueado(n);
+
         if (n == null) return true;
 
         switch (accion)
@@ -89,6 +112,34 @@ public class Incremental : MonoBehaviour, IDisparable
             default:
                 return true;
         }
+    }
+
+    // La mejora del boss solo se ve cuando el nivel tiene boss y ya se han conseguido todos sus patos.
+    private bool BossVisible()
+    {
+        NivelData n = Mejoras.Instancia.NivelActual;
+        return n != null && n.boss != null && Mejoras.Instancia.TodosLosPatos;
+    }
+
+    private void AplicarVisibilidadBoss()
+    {
+        if (accion != Accion.Boss) return;
+
+        bool visible = BossVisible();
+        if (estabaVisible == visible) return;
+        estabaVisible = visible;
+
+        col.enabled = visible;
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) r.enabled = visible;
+        if (textoCoste != null) textoCoste.gameObject.SetActive(visible);
+        if (textoNombre != null) textoNombre.gameObject.SetActive(visible);
+    }
+
+    private string NombreBoss()
+    {
+        NivelData n = Mejoras.Instancia.NivelActual;
+        if (n == null || n.boss == null) return "";
+        return string.IsNullOrEmpty(n.boss.nombreMejora) ? n.boss.nombre : n.boss.nombreMejora;
     }
 
     // Texto flotante encima de la mejora.
@@ -107,13 +158,19 @@ public class Incremental : MonoBehaviour, IDisparable
             case Accion.MasTiempo: return "+" + segundosPorMejora.ToString("0.#") + " segundos";
             case Accion.MasDineroPorPunto: return "+" + cuaksPorPuntoPorMejora.ToString("0.##") + " Cuaks por punto";
             case Accion.MasPatosNivel: return "+" + patosPorMejora + (patosPorMejora == 1 ? " pato" : " patos");
+            case Accion.Boss: return "¡" + NombreBoss() + " desbloqueado!";
             default: return "";
         }
     }
 
     private void ActualizarTexto()
     {
-        if (textoCoste == null) return;
-        textoCoste.text = PuedeComprar() ? string.Format(formatoCoste, CosteActual) : textoMaximo;
+        AplicarVisibilidadBoss();
+
+        if (textoNombre != null && accion == Accion.Boss)
+            textoNombre.text = string.Format(formatoNombre, NombreBoss());
+
+        if (textoCoste != null)
+            textoCoste.text = PuedeComprar() ? string.Format(formatoCoste, CosteActual) : textoMaximo;
     }
 }
