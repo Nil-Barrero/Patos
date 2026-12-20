@@ -10,17 +10,20 @@ public class Incremental : MonoBehaviour, IDisparable
     public enum Accion
     {
         MasTiempo = 3,          // +segundosPorMejora a la duración del nivel
-        MasDineroPorPunto = 4,  // +cuaksPorPuntoPorMejora Cuaks por cada punto
+        MasDineroPorPunto = 4,  // +cuaksPorPuntoPorMejora Cuaks por cada punto (con un máximo de compras)
         MasPatosNivel = 5,      // +patosPorMejora patos más en el nivel
         Boss = 6                // Desbloquea el boss del nivel. Solo aparece cuando ya se tienen todos los patos
     }
 
     [SerializeField] private Accion accion = Accion.MasTiempo;
+    [Tooltip("Precio de la mejora. En la mejora del Boss se usa el precio que tenga el boss en el Creador de bosses.")]
     [SerializeField] private int costeBase = 10;
     [SerializeField] private float multiplicadorCoste = 1.5f; // Lo que sube el coste con cada compra (coste = base + multiplicador * compras)
     [SerializeField] private float segundosPorMejora = 5f;
     [SerializeField] private int patosPorMejora = 1;
     [SerializeField] private float cuaksPorPuntoPorMejora = 0.1f;
+    [Tooltip("Solo para 'Mas Dinero Por Punto': veces máximas que se puede comprar.")]
+    [SerializeField] private int maximoCompras = 10;
 
     [Header("Texto del coste")]
     [SerializeField] private TMP_Text textoCoste;
@@ -46,8 +49,19 @@ public class Incremental : MonoBehaviour, IDisparable
         ? Mejoras.IdBoss(Mejoras.Instancia.NivelActual)
         : accion.ToString();
 
-    public int CosteActual =>
-        Mathf.RoundToInt(costeBase + (multiplicadorCoste * Mejoras.Instancia.ObtenerCompras(Id)));
+    public int CosteActual
+    {
+        get
+        {
+            // La mejora del boss cuesta lo que diga el boss (se compra una sola vez)
+            if (accion == Accion.Boss)
+            {
+                NivelData n = Mejoras.Instancia.NivelActual;
+                if (n != null && n.boss != null) return Mathf.Max(0, n.boss.precioMejora);
+            }
+            return Mathf.RoundToInt(costeBase + (multiplicadorCoste * Mejoras.Instancia.ObtenerCompras(Id)));
+        }
+    }
 
     private void Awake()
     {
@@ -93,13 +107,16 @@ public class Incremental : MonoBehaviour, IDisparable
         MostrarFeedback(string.IsNullOrEmpty(textoFeedback) ? TextoPorDefecto() : textoFeedback);
     }
 
-    // No deja comprar (ni cobra) si ya se ha llegado al límite del nivel.
+    // No deja comprar (ni cobra) si ya se ha llegado al límite.
     private bool PuedeComprar()
     {
         NivelData n = Mejoras.Instancia.NivelActual;
 
         if (accion == Accion.Boss)
             return n != null && n.boss != null && Mejoras.Instancia.TodosLosPatos && !Mejoras.Instancia.BossDesbloqueado(n);
+
+        if (accion == Accion.MasDineroPorPunto)
+            return Mejoras.Instancia.ObtenerCompras(Id) < maximoCompras;
 
         if (n == null) return true;
 

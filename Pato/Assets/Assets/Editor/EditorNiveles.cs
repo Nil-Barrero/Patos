@@ -354,6 +354,7 @@ public class EditorNiveles : EditorWindow
 
         b.nombreMejora = EditorGUILayout.TextField(new GUIContent("Nombre de la mejora",
             "Nombre especial que aparece en la mejora que desbloquea a este boss."), b.nombreMejora);
+        b.precioMejora = Mathf.Max(0, EditorGUILayout.IntField("Precio de la mejora (Cuaks)", b.precioMejora));
         b.prefab = (Boss)EditorGUILayout.ObjectField("Prefab del boss", b.prefab, typeof(Boss), false);
         b.flipSprite = EditorGUILayout.Toggle("Girar sprite (flip)", b.flipSprite);
 

@@ -10,7 +10,7 @@ public class Puntuacion : MonoBehaviour
     public static Puntuacion Instancia { get; private set; }
 
     [Header("Puntos base por tipo de pato (orden del enum TipoPato)")]
-    [SerializeField] private int[] puntosPorTipo = { 1, 6, 3 };
+    [SerializeField] private int[] puntosPorTipo = { 1, 5, 3 };
 
     [Header("Conversión")]
     [SerializeField] private float dineroPorPunto = 1f;
@@ -26,7 +26,15 @@ public class Puntuacion : MonoBehaviour
 
     public int ObtenerValor(TipoPato tipo) => puntosPorTipo[(int)tipo];
 
-    public void MejorarConversion(float cantidad) => dineroPorPunto += cantidad;
+    // Cuaks que se reciben por cada punto al acabar la ronda.
+    public float DineroPorPunto => dineroPorPunto;
+    public event Action AlCambiarConversion;
+
+    public void MejorarConversion(float cantidad)
+    {
+        dineroPorPunto += cantidad;
+        AlCambiarConversion?.Invoke();
+    }
 
     public void Sumar(int cantidad)
     {

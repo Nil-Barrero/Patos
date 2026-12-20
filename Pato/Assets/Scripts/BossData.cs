@@ -12,6 +12,8 @@ public class BossData : ScriptableObject
     public string nombre = "Boss";
     [Tooltip("Nombre especial que se muestra en la mejora que desbloquea a este boss.")]
     public string nombreMejora = "Boss";
+    [Tooltip("Cuaks que cuesta la mejora que desbloquea a este boss.")]
+    public int precioMejora = 100;
     public Boss prefab;
     public bool flipSprite = false;
 
