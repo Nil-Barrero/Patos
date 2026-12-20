@@ -363,15 +363,15 @@ public class EditorNiveles : EditorWindow
         b.puntos = Mathf.Max(0, EditorGUILayout.IntField("Puntos al derrotarlo", b.puntos));
         b.velocidadDerrota = EditorGUILayout.Slider("Velocidad al irse (derrota)", b.velocidadDerrota, 0.1f, 5f);
 
-        DibujarMovimientoBoss(b);
+        DibujarMovimientoDelBoss(b);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Capa de dibujado", EditorStyles.boldLabel);
         b.capaSorting = PopupCapa(b.capaSorting);
         b.ordenEnCapa = EditorGUILayout.IntField("Orden extra en la capa", b.ordenEnCapa);
 
-        EditorGUILayout.HelpBox("Si quieres un boss con un movimiento totalmente distinto al del circuito, crea un script " +
-            "que herede de Boss y sobrescribe ActualizarMovimiento().", MessageType.None);
+        EditorGUILayout.HelpBox("El movimiento de cada boss está en su propio script (Boss_1, Boss_2...) que hereda de Boss " +
+            "y va en el prefab. Lo común a todos (vidas, puntos, derrota...) está en Boss.", MessageType.None);
 
         EditorGUILayout.EndScrollView();
         if (EditorGUI.EndChangeCheck())
@@ -381,16 +381,40 @@ public class EditorNiveles : EditorWindow
         }
     }
 
-    // ---------- Circuito de movimiento del boss ----------
+    // ---------- Movimiento del boss (según el script del prefab) ----------
     private int tipoMovSel; // 0 = Horizontal, 1 = Voltereta, 2 = Descenso
     private GUIStyle estiloCircuito;
 
-    private static string NombreTipoMov(TipoMovimientoBoss t)
+    // Muestra los ajustes de movimiento que correspondan al script que tenga el prefab del boss.
+    private void DibujarMovimientoDelBoss(BossData b)
+    {
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Movimiento", EditorStyles.boldLabel);
+
+        if (b.prefab == null)
+        {
+            EditorGUILayout.HelpBox("Asigna el prefab del boss: según el script de movimiento que tenga (por ejemplo Boss_1) " +
+                "aparecerán aquí sus ajustes.", MessageType.Info);
+            return;
+        }
+
+        Boss_1 boss1 = b.prefab as Boss_1;
+        if (boss1 != null)
+        {
+            DibujarMovimientoBoss1(b, boss1);
+            return;
+        }
+
+        EditorGUILayout.HelpBox("El prefab usa el script '" + b.prefab.GetType().Name +
+            "', que no tiene ajustes de movimiento en este editor.", MessageType.None);
+    }
+
+    private static string NombreTipoMov(MovimientoBoss1 t)
     {
         switch (t)
         {
-            case TipoMovimientoBoss.Horizontal: return "Horizontal";
-            case TipoMovimientoBoss.Voltereta: return "Voltereta";
+            case MovimientoBoss1.Horizontal: return "Horizontal";
+            case MovimientoBoss1.Voltereta: return "Voltereta";
             default: return "Bajar y subir";
         }
     }
@@ -398,26 +422,31 @@ public class EditorNiveles : EditorWindow
     // Reglas para elegir el destino de cada movimiento
     private static bool CasillaValidaCircuito(int tipo, int fila, int columna, int filaActual, int columnaActual)
     {
-        switch ((TipoMovimientoBoss)tipo)
+        switch ((MovimientoBoss1)tipo)
         {
-            case TipoMovimientoBoss.Horizontal: return fila == filaActual && columna != columnaActual; // Misma fila
-            case TipoMovimientoBoss.Voltereta: return fila != filaActual;                              // Cambia de fila
-            default: return true;                                                                       // Descenso: cualquiera
+            case MovimientoBoss1.Horizontal: return fila == filaActual && columna != columnaActual; // Misma fila
+            case MovimientoBoss1.Voltereta: return fila != filaActual;                              // Cambia de fila
+            default: return true;                                                                    // Descenso: cualquiera
         }
     }
 
-    private void DibujarMovimientoBoss(BossData b)
+    // Ajustes y circuito del Boss_1. Se guardan en el propio prefab del boss.
+    private void DibujarMovimientoBoss1(BossData datos, Boss_1 b)
     {
-        if (b.circuito == null) b.circuito = new List<PasoBoss>();
+        if (b.circuito == null) b.circuito = new List<PasoBoss1>();
 
-        EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Movimiento", EditorStyles.boldLabel);
+        Undo.RecordObject(b, "Editar movimiento del boss");
+        EditorGUI.BeginChangeCheck();
+
         b.velocidadMovimiento = EditorGUILayout.Slider("Velocidad horizontal", b.velocidadMovimiento, 0.05f, 2f);
         b.pausaEntrePasos = EditorGUILayout.Slider("Pausa entre movimientos (s)", b.pausaEntrePasos, 0f, 3f);
         b.duracionVoltereta = EditorGUILayout.Slider("Duración de la voltereta (s)", b.duracionVoltereta, 0.2f, 3f);
         b.alturaVoltereta = EditorGUILayout.Slider("Altura del salto", b.alturaVoltereta, 0f, 0.5f);
         b.vueltasVoltereta = Mathf.Max(1, EditorGUILayout.IntField("Vueltas en la voltereta", b.vueltasVoltereta));
         b.pausaOculto = EditorGUILayout.Slider("Tiempo escondido al bajar (s)", b.pausaOculto, 0f, 3f);
+        if (b.spriteGiro == null)
+            EditorGUILayout.HelpBox("La voltereta hace girar todo el boss, collider incluido. Para que gire solo el sprite, " +
+                "abre el prefab y arrastra su sprite hijo al campo 'Sprite Giro' del script Boss_1.", MessageType.Info);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Circuito", EditorStyles.boldLabel);
@@ -427,8 +456,8 @@ public class EditorNiveles : EditorWindow
         string[] nombresCols = new string[RejillaNivel.Columnas];
         for (int c = 0; c < nombresCols.Length; c++) nombresCols[c] = RejillaNivel.NombreColumna(c);
 
-        b.inicioFila = EditorGUILayout.Popup("Casilla inicial: fila", Mathf.Clamp(b.inicioFila, 0, nombresFilas.Length - 1), nombresFilas);
-        b.inicioColumna = EditorGUILayout.Popup("Casilla inicial: columna", Mathf.Clamp(b.inicioColumna, 0, nombresCols.Length - 1), nombresCols);
+        datos.inicioFila = EditorGUILayout.Popup("Casilla inicial: fila", Mathf.Clamp(datos.inicioFila, 0, nombresFilas.Length - 1), nombresFilas);
+        datos.inicioColumna = EditorGUILayout.Popup("Casilla inicial: columna", Mathf.Clamp(datos.inicioColumna, 0, nombresCols.Length - 1), nombresCols);
         EditorGUILayout.HelpBox("La casilla real de salida se elige en el nivel. Esta solo sirve de referencia para dibujar y comprobar el circuito.", MessageType.None);
 
         tipoMovSel = GUILayout.Toolbar(tipoMovSel, new[] { "1  Horizontal", "2  Voltereta", "3  Bajar y subir" }, GUILayout.Height(24f));
@@ -438,7 +467,7 @@ public class EditorNiveles : EditorWindow
                               "Bajar y subir: elige cualquier casilla. Baja hasta salir de pantalla, cambia escondido y sube en ella.",
             MessageType.None);
 
-        DibujarCircuito(b);
+        DibujarCircuito(datos, b);
 
         // Botones y lista de pasos
         EditorGUILayout.BeginHorizontal();
@@ -451,7 +480,7 @@ public class EditorNiveles : EditorWindow
         int quitar = -1;
         for (int i = 0; i < b.circuito.Count; i++)
         {
-            PasoBoss p = b.circuito[i];
+            PasoBoss1 p = b.circuito[i];
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField((i + 1) + ".  " + NombreTipoMov(p.tipo) + "   ->   " +
                 RejillaNivel.NombreFila(p.fila) + " / " + RejillaNivel.NombreColumna(p.columna));
@@ -466,16 +495,18 @@ public class EditorNiveles : EditorWindow
         }
         else
         {
-            PasoBoss ultimo = b.circuito[b.circuito.Count - 1];
-            if (ultimo.fila != b.inicioFila || ultimo.columna != b.inicioColumna)
-                EditorGUILayout.HelpBox("El circuito no acaba en la casilla inicial (" + RejillaNivel.NombreFila(b.inicioFila) + " / " +
-                    RejillaNivel.NombreColumna(b.inicioColumna) + "). Al terminar vuelve a empezar desde donde esté, " +
+            PasoBoss1 ultimo = b.circuito[b.circuito.Count - 1];
+            if (ultimo.fila != datos.inicioFila || ultimo.columna != datos.inicioColumna)
+                EditorGUILayout.HelpBox("El circuito no acaba en la casilla inicial (" + RejillaNivel.NombreFila(datos.inicioFila) + " / " +
+                    RejillaNivel.NombreColumna(datos.inicioColumna) + "). Al terminar vuelve a empezar desde donde esté, " +
                     "así que el bucle no será continuo.", MessageType.Warning);
         }
+
+        if (EditorGUI.EndChangeCheck()) EditorUtility.SetDirty(b); // El circuito se guarda en el prefab del boss
     }
 
     // Cuadrícula igual a la del mapa del nivel, para dibujar el circuito con clicks.
-    private void DibujarCircuito(BossData b)
+    private void DibujarCircuito(BossData datos, Boss_1 b)
     {
         if (estiloCircuito == null)
         {
@@ -496,7 +527,7 @@ public class EditorNiveles : EditorWindow
         float ch = Mathf.Min(r.height / filas * 0.75f, 32f);
 
         // Dónde está ahora el boss al final del circuito dibujado
-        int filaAct = b.inicioFila, colAct = b.inicioColumna;
+        int filaAct = datos.inicioFila, colAct = datos.inicioColumna;
         if (b.circuito.Count > 0)
         {
             filaAct = b.circuito[b.circuito.Count - 1].fila;
@@ -530,7 +561,7 @@ public class EditorNiveles : EditorWindow
                 casillas[f, c] = cas;
 
                 bool valida = CasillaValidaCircuito(tipoMovSel, f, c, filaAct, colAct);
-                bool esInicio = f == b.inicioFila && c == b.inicioColumna;
+                bool esInicio = f == datos.inicioFila && c == datos.inicioColumna;
                 bool esActual = f == filaAct && c == colAct;
 
                 Color relleno = new Color(1f, 1f, 1f, valida ? 0.14f : 0.03f);
@@ -547,10 +578,10 @@ public class EditorNiveles : EditorWindow
 
         // Circuito dibujado
         int[,] visitas = new int[filas, cols];
-        int pf = b.inicioFila, pc = b.inicioColumna;
+        int pf = datos.inicioFila, pc = datos.inicioColumna;
         for (int i = 0; i < b.circuito.Count; i++)
         {
-            PasoBoss p = b.circuito[i];
+            PasoBoss1 p = b.circuito[i];
             Vector2 a = AGui(r, RejillaNivel.Posicion(pf, pc));
             Vector2 z = AGui(r, RejillaNivel.Posicion(p.fila, p.columna));
             DibujarTramo(r, a, z, p.tipo);
@@ -573,7 +604,7 @@ public class EditorNiveles : EditorWindow
                     if (!casillas[f, c].Contains(ev.mousePosition)) continue;
                     if (!CasillaValidaCircuito(tipoMovSel, f, c, filaAct, colAct)) return;
 
-                    b.circuito.Add(new PasoBoss { tipo = (TipoMovimientoBoss)tipoMovSel, fila = f, columna = c });
+                    b.circuito.Add(new PasoBoss1 { tipo = (MovimientoBoss1)tipoMovSel, fila = f, columna = c });
                     ev.Use();
                     EditorUtility.SetDirty(b);
                     Repaint();
@@ -584,16 +615,16 @@ public class EditorNiveles : EditorWindow
         }
     }
 
-    private static void DibujarTramo(Rect r, Vector2 a, Vector2 z, TipoMovimientoBoss tipo)
+    private static void DibujarTramo(Rect r, Vector2 a, Vector2 z, MovimientoBoss1 tipo)
     {
         switch (tipo)
         {
-            case TipoMovimientoBoss.Horizontal:
+            case MovimientoBoss1.Horizontal:
                 Handles.color = Color.white;
                 Handles.DrawAAPolyLine(3f, (Vector3)a, (Vector3)z);
                 break;
 
-            case TipoMovimientoBoss.Voltereta:
+            case MovimientoBoss1.Voltereta:
                 {
                     Handles.color = new Color(1f, 0.6f, 0.1f);
                     List<Vector3> puntos = new List<Vector3>();
@@ -708,9 +739,10 @@ public class EditorNiveles : EditorWindow
             nivel.bossFila = EditorGUILayout.Popup("Fila de salida", Mathf.Clamp(nivel.bossFila, 0, filas.Length - 1), filas);
             nivel.bossColumna = EditorGUILayout.Popup("Columna de salida", Mathf.Clamp(nivel.bossColumna, 0, columnas.Length - 1), columnas);
 
-            if (nivel.boss.circuito != null && nivel.boss.circuito.Count > 0)
+            Boss_1 boss1 = nivel.boss.prefab as Boss_1;
+            if (boss1 != null && boss1.circuito != null && boss1.circuito.Count > 0)
             {
-                PasoBoss ultimo = nivel.boss.circuito[nivel.boss.circuito.Count - 1];
+                PasoBoss1 ultimo = boss1.circuito[boss1.circuito.Count - 1];
                 if (ultimo.fila != nivel.bossFila || ultimo.columna != nivel.bossColumna)
                     EditorGUILayout.HelpBox("El circuito de este boss termina en " + RejillaNivel.NombreFila(ultimo.fila) + " / " +
                         RejillaNivel.NombreColumna(ultimo.columna) + ", pero en este nivel sale de " + RejillaNivel.NombreFila(nivel.bossFila) +

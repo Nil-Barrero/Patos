@@ -189,7 +189,7 @@ public class SpawnerPatos : MonoBehaviour
         pos.z = 0f;
 
         Boss boss = Instantiate(datos.prefab, pos, Quaternion.identity);
-        boss.Inicializar(datos, inicio, nivel.OrdenFila(nivel.bossFila));
+        boss.Inicializar(datos, inicio, nivel, nivel.bossFila);
     }
 
     private void GenerarPersonaje()

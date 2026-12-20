@@ -56,17 +56,8 @@ MonoBehaviour:
   dialogos:
   - nombre: No quedan patos
     frases:
-    - texto: Hola
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 2
-    - texto: No quedan patos
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 2
-    - texto: FALTAN PATOS
-      sprite: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
-      duracion: 2
     - texto: TRAED MAS PATOS
-      sprite: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
+      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
       duracion: 2
   duracionPorDefecto: 3
   pausaEntreDialogos: 3
@@ -87,7 +78,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   activo: 1
-  velocidadVertical: 4
+  velocidadVertical: 10
   posX: 0
   altura: 0.95
 --- !u!1 &3963990430163910751

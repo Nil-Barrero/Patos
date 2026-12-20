@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3271533592978492180}
   - component: {fileID: 1478516889498821058}
-  - component: {fileID: 2556613365555849653}
+  - component: {fileID: 9145692228203831106}
   m_Layer: 0
   m_Name: AgentePato_0 1
   m_TagString: Untagged
@@ -81,7 +81,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 42.85, y: 18.4}
   m_EdgeRadius: 0
---- !u!114 &2556613365555849653
+--- !u!114 &9145692228203831106
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -90,10 +90,81 @@ MonoBehaviour:
   m_GameObject: {fileID: 973953366872035745}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 836aa4678d840da4895ae53dc8bbfd79, type: 3}
+  m_Script: {fileID: 11500000, guid: 8b65e9c5c5f56ed4caf7c0d2d1214623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  velocidadVertical: 4
+  velocidadVertical: 10
+  velocidadMovimiento: 0.6
+  pausaEntrePasos: 0.1
+  duracionVoltereta: 0.8
+  alturaVoltereta: 0.12
+  vueltasVoltereta: 1
+  pausaOculto: 0.5
+  spriteGiro: {fileID: 7729722200545832500}
+  circuito:
+  - tipo: 0
+    fila: 3
+    columna: 0
+  - tipo: 1
+    fila: 2
+    columna: 1
+  - tipo: 1
+    fila: 1
+    columna: 2
+  - tipo: 0
+    fila: 1
+    columna: 4
+  - tipo: 1
+    fila: 2
+    columna: 3
+  - tipo: 1
+    fila: 3
+    columna: 4
+  - tipo: 2
+    fila: 5
+    columna: 0
+  - tipo: 0
+    fila: 5
+    columna: 4
+  - tipo: 2
+    fila: 0
+    columna: 4
+  - tipo: 0
+    fila: 0
+    columna: 0
+  - tipo: 1
+    fila: 1
+    columna: 1
+  - tipo: 1
+    fila: 2
+    columna: 2
+  - tipo: 1
+    fila: 3
+    columna: 3
+  - tipo: 1
+    fila: 4
+    columna: 2
+  - tipo: 0
+    fila: 4
+    columna: 0
+  - tipo: 2
+    fila: 1
+    columna: 3
+  - tipo: 1
+    fila: 0
+    columna: 2
+  - tipo: 0
+    fila: 0
+    columna: 1
+  - tipo: 1
+    fila: 1
+    columna: 0
+  - tipo: 2
+    fila: 4
+    columna: 3
+  - tipo: 1
+    fila: 3
+    columna: 2
 --- !u!1 &2053121616365982732
 GameObject:
   m_ObjectHideFlags: 0

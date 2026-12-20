@@ -1,43 +1,32 @@
 using System;
 using UnityEngine;
 
-// Boss: un pato especial con vidas (cada disparo le quita una).
+// Boss: un pato especial con vidas (cada disparo le quita una). Esta clase tiene lo común a todos los bosses:
 //   - Sube desde abajo hasta su casilla y se queda activo mientras tenga vidas y siga el tiempo de la ronda.
-//   - Se mueve siguiendo el circuito de su BossData (horizontal, voltereta, bajar y subir). Al acabar repite.
 //   - Al perder la última vida: el tiempo se pausa, da sus puntos, se va lentamente y entonces acaba la ronda.
 //   - Si se acaba el tiempo antes, se retira como los patos y no da nada.
 //
-// Para un boss con un movimiento totalmente distinto, crea un script que herede de Boss y sobrescribe
-// ActualizarMovimiento() (también puedes sobrescribir AlRecibirImpacto, AlDerrotado y ActualizarDerrota).
+// El MOVIMIENTO es propio de cada boss: se crea un script que hereda de Boss (Boss_1, Boss_2...) y sobrescribe
+// ActualizarMovimiento(). También se pueden sobrescribir AlActivarse, AlRecibirImpacto, AlDerrotado y ActualizarDerrota.
+// Este Boss base se queda quieto en su casilla.
 [RequireComponent(typeof(Collider2D))]
 public class Boss : MonoBehaviour, IDisparable
 {
     protected enum Estado { Subiendo, Activo, Derrotado, Saliendo }
-    private enum FasePaso { Movimiento, Pausa, Bajando, Oculto, Subiendo }
 
-    [SerializeField] private float velocidadVertical = 4f; // Subida, retirada y descenso (unidades/segundo)
+    [SerializeField] protected float velocidadVertical = 4f; // Subida, retirada y descenso (unidades/segundo)
 
     protected BossData datos;
     protected Vector2 inicio;           // Casilla de salida (coordenadas de pantalla 0-1)
     protected Camera cam;
     protected Estado estado = Estado.Subiendo;
     protected float tiempoActivo;       // Segundos desde que el boss está activo
+    protected Quaternion rotacionBase;  // Rotación con la que nace (a la que vuelve tras girar)
 
     private Collider2D col;
-    private int ordenFila;
+    private NivelData nivel;
+    private int ordenFila;      // Orden en la capa que le da la fila en la que está ahora
     private int vidas;
-    private Quaternion rotacionBase;
-
-    // Circuito
-    private int indicePaso;
-    private bool pasoIniciado;
-    private PasoBoss paso;
-    private FasePaso fase;
-    private float tFase;
-    private float duracionFase;
-    private Vector2 desde;
-    private Vector2 hasta;
-    private Vector2 posicion;           // Posición actual en coordenadas de pantalla (0-1)
 
     public int Vidas => vidas;
     public int VidasMaximas => datos != null ? Mathf.Max(1, datos.vidas) : 0;
@@ -53,16 +42,28 @@ public class Boss : MonoBehaviour, IDisparable
     }
 
     // Lo llama el spawner justo después de instanciar.
-    public void Inicializar(BossData datos, Vector2 inicio, int ordenFila)
+    public void Inicializar(BossData datos, Vector2 inicio, NivelData nivel, int fila)
     {
         this.datos = datos;
         this.inicio = inicio;
-        this.ordenFila = ordenFila;
+        this.nivel = nivel;
+        ordenFila = OrdenDeFila(fila);
         vidas = Mathf.Max(1, datos.vidas);
         cam = Camera.main;
         rotacionBase = transform.rotation;
         AplicarFlip();
         AplicarCapa();
+        ColocarJustoDebajoDePantalla();
+    }
+
+    // El boss nace con el borde superior de su sprite justo por debajo del borde inferior de la pantalla,
+    // sea del tamaño que sea. Así empieza a verse nada más aparecer en lugar de tardar en subir desde muy abajo.
+    private void ColocarJustoDebajoDePantalla()
+    {
+        const float margen = 0.1f; // Unidades de mundo por debajo del borde de la pantalla
+        float bordeInferior = cam.ViewportToWorldPoint(new Vector3(0f, 0f, 0f)).y;
+        float arribaDelBoss = LimitesVisuales().max.y;
+        transform.position += new Vector3(0f, bordeInferior - margen - arribaDelBoss, 0f);
     }
 
     private void AplicarFlip()
@@ -84,30 +85,16 @@ public class Boss : MonoBehaviour, IDisparable
 
     // ---------- Para los bosses concretos ----------
 
-    // Se llama cada frame mientras el boss está activo. Por defecto recorre el circuito del BossData.
-    protected virtual void ActualizarMovimiento()
+    // Se llama una vez, cuando el boss termina de subir y pasa a estar activo.
+    protected virtual void AlActivarse() { }
+
+    // Se llama cada frame mientras el boss está activo. El Boss base se queda quieto.
+    protected virtual void ActualizarMovimiento() { }
+
+    // Deja al boss derecho (por si estaba a mitad de un giro). Se llama al retirarse y al ser derrotado.
+    protected virtual void Enderezar()
     {
-        if (datos.circuito == null || datos.circuito.Count == 0) return; // Sin circuito: se queda quieto
-
-        if (!pasoIniciado) IniciarPaso();
-        tFase += Time.deltaTime;
-
-        if (fase == FasePaso.Pausa)
-        {
-            if (tFase >= duracionFase) SiguientePaso();
-            return;
-        }
-
-        switch (paso.tipo)
-        {
-            case TipoMovimientoBoss.Horizontal:
-            case TipoMovimientoBoss.Voltereta:
-                ActualizarSalto();
-                break;
-            case TipoMovimientoBoss.Descenso:
-                ActualizarDescenso();
-                break;
-        }
+        transform.rotation = rotacionBase;
     }
 
     // Se llama en cada disparo que le quita una vida (y no lo derrota). Por ejemplo, para un parpadeo.
@@ -131,123 +118,47 @@ public class Boss : MonoBehaviour, IDisparable
         Destroy(gameObject);
     }
 
-    // ---------- Circuito ----------
+    // ---------- Utilidades para los bosses concretos ----------
 
-    private void IniciarPaso()
+    // Orden en la capa que le corresponde a una fila en este nivel.
+    protected int OrdenDeFila(int fila) => nivel != null ? nivel.OrdenFila(fila) : 0;
+
+    // Cambia el orden de dibujado del boss al de otra fila, para que se vea delante o detrás de lo que toque.
+    // Afecta a todos sus sprites, incluidos los agujeros de bala pegados a él.
+    protected void CambiarFila(int fila)
     {
-        paso = datos.circuito[indicePaso % datos.circuito.Count];
-        desde = posicion;
-        hasta = RejillaNivel.Posicion(paso.fila, paso.columna);
-        tFase = 0f;
-        pasoIniciado = true;
+        int nuevo = OrdenDeFila(fila);
+        int diferencia = nuevo - ordenFila;
+        if (diferencia == 0) return;
 
-        switch (paso.tipo)
-        {
-            case TipoMovimientoBoss.Horizontal:
-                fase = FasePaso.Movimiento;
-                duracionFase = DuracionPorDistancia();
-                break;
-            case TipoMovimientoBoss.Voltereta:
-                fase = FasePaso.Movimiento;
-                duracionFase = Mathf.Max(0.1f, datos.duracionVoltereta);
-                break;
-            default: // Descenso
-                fase = FasePaso.Bajando;
-                break;
-        }
+        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true))
+            sr.sortingOrder += diferencia;
+        ordenFila = nuevo;
     }
 
-    private float DuracionPorDistancia()
-    {
-        Vector2 d = hasta - desde;
-        float distancia = new Vector2(d.x, d.y / Mathf.Max(0.1f, cam.aspect)).magnitude;
-        return Mathf.Max(0.1f, distancia / Mathf.Max(0.01f, datos.velocidadMovimiento));
-    }
-
-    // Movimiento horizontal (frena al llegar) y voltereta (salto con una vuelta en el eje Z).
-    private void ActualizarSalto()
-    {
-        float u = Mathf.Clamp01(tFase / duracionFase);
-
-        if (paso.tipo == TipoMovimientoBoss.Horizontal)
-        {
-            float freno = 1f - (1f - u) * (1f - u); // Empieza rápido y va frenando hasta parar
-            Mover(Vector2.Lerp(desde, hasta, freno));
-        }
-        else
-        {
-            float suave = Mathf.SmoothStep(0f, 1f, u);
-            Vector2 p = Vector2.Lerp(desde, hasta, suave);
-            p.y += datos.alturaVoltereta * 4f * u * (1f - u); // Arco del salto
-            Mover(p);
-
-            float sentido = hasta.x > desde.x ? -1f : 1f; // Gira hacia el lado al que va
-            float giro = 360f * Mathf.Max(1, datos.vueltasVoltereta) * suave * sentido;
-            transform.rotation = rotacionBase * Quaternion.Euler(0f, 0f, giro);
-        }
-
-        if (u >= 1f)
-        {
-            Mover(hasta);
-            transform.rotation = rotacionBase;
-            TerminarPaso();
-        }
-    }
-
-    // Baja hasta salir de pantalla, cambia de casilla escondido y sube hasta la nueva casilla.
-    private void ActualizarDescenso()
-    {
-        switch (fase)
-        {
-            case FasePaso.Bajando:
-                transform.Translate(Vector3.down * velocidadVertical * Time.deltaTime, Space.World);
-                if (FueraDePantalla())
-                {
-                    fase = FasePaso.Oculto;
-                    tFase = 0f;
-                    duracionFase = Mathf.Max(0f, datos.pausaOculto);
-                }
-                break;
-
-            case FasePaso.Oculto:
-                if (tFase >= duracionFase)
-                {
-                    // Cambia de columna sin que se vea y empieza a subir por la columna de destino.
-                    Vector3 w = cam.ViewportToWorldPoint(new Vector3(hasta.x, 0f, 0f));
-                    transform.position = new Vector3(w.x, transform.position.y, transform.position.z);
-                    fase = FasePaso.Subiendo;
-                }
-                break;
-
-            case FasePaso.Subiendo:
-                transform.Translate(Vector3.up * velocidadVertical * Time.deltaTime, Space.World);
-                if (cam.WorldToViewportPoint(transform.position).y >= hasta.y)
-                {
-                    Mover(hasta);
-                    TerminarPaso();
-                }
-                break;
-        }
-    }
-
-    private void TerminarPaso()
-    {
-        posicion = hasta;
-        fase = FasePaso.Pausa;
-        tFase = 0f;
-        duracionFase = Mathf.Max(0f, datos.pausaEntrePasos);
-    }
-
-    private void SiguientePaso()
-    {
-        indicePaso = (indicePaso + 1) % datos.circuito.Count; // Al acabar el circuito, vuelve a empezar
-        pasoIniciado = false;
-    }
-
-    private void Mover(Vector2 pantalla)
+    // Coloca el boss en una posición de pantalla (coordenadas 0-1, el 0 abajo a la izquierda).
+    protected void Mover(Vector2 pantalla)
     {
         Vector3 mundo = cam.ViewportToWorldPoint(new Vector3(pantalla.x, pantalla.y, 0f));
         transform.position = new Vector3(mundo.x, mundo.y, transform.position.z);
+    }
+
+    // Caja que envuelve todos los sprites del boss, en el mundo.
+    protected Bounds LimitesVisuales()
+    {
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0) return new Bounds(transform.position, Vector3.zero);
+
+        Bounds b = renderers[0].bounds;
+        for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
+        return b;
+    }
+
+    // True cuando el borde superior del boss ya ha pasado por debajo de la pantalla.
+    protected bool FueraDePantalla()
+    {
+        Bounds b = LimitesVisuales();
+        return cam.WorldToViewportPoint(new Vector3(b.center.x, b.max.y, transform.position.z)).y < 0f;
     }
 
     // ---------- Comportamiento común ----------
@@ -262,7 +173,7 @@ public class Boss : MonoBehaviour, IDisparable
         {
             estado = Estado.Saliendo;
             col.enabled = false;
-            transform.rotation = rotacionBase;
+            Enderezar();
         }
 
         switch (estado)
@@ -272,11 +183,9 @@ public class Boss : MonoBehaviour, IDisparable
                 if (cam.WorldToViewportPoint(transform.position).y >= inicio.y)
                 {
                     Mover(inicio);
-                    posicion = inicio;
-                    indicePaso = 0;
-                    pasoIniciado = false;
                     tiempoActivo = 0f;
                     estado = Estado.Activo;
+                    AlActivarse();
                 }
                 break;
 
@@ -316,7 +225,7 @@ public class Boss : MonoBehaviour, IDisparable
         estado = Estado.Derrotado;
         Derrotado = true;
         col.enabled = false;
-        transform.rotation = rotacionBase; // Si estaba a mitad de voltereta, se endereza
+        Enderezar(); // Si estaba a mitad de un giro, se endereza
 
         if (TiempoRonda.Instancia != null) TiempoRonda.Instancia.Pausar(); // El tiempo se detiene
         Mejoras.Instancia.MarcarBossDerrotado(datos);
@@ -333,16 +242,5 @@ public class Boss : MonoBehaviour, IDisparable
     {
         Bounds b = col.bounds;
         return new Vector3(b.center.x, b.max.y, transform.position.z);
-    }
-
-    // True cuando el borde superior del boss ya ha pasado por debajo de la pantalla.
-    protected bool FueraDePantalla()
-    {
-        Renderer[] renderers = GetComponentsInChildren<Renderer>();
-        if (renderers.Length == 0) return cam.WorldToViewportPoint(transform.position).y < -0.2f;
-
-        Bounds b = renderers[0].bounds;
-        for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
-        return cam.WorldToViewportPoint(new Vector3(b.center.x, b.max.y, transform.position.z)).y < 0f;
     }
 }
