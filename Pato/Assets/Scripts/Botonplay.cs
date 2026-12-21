@@ -30,6 +30,7 @@ public class BotonPlay : MonoBehaviour, IDisparable
     public void RecibirDisparo()
     {
         if (TiempoRonda.Instancia == null || TiempoRonda.Instancia.Activa) return;
+        AudioManager.SonarInterfaz();
         TiempoRonda.Instancia.IniciarRonda();
     }
 }

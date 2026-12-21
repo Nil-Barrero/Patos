@@ -106,6 +106,7 @@ public class Pato : MonoBehaviour, IDisparable
         if (disparado || estado == Estado.Bajando || TiempoRonda.Instancia == null || !TiempoRonda.Instancia.Activa) return;
 
         disparado = true;
+        AudioManager.SonarGolpePato();
         int puntos = Puntuacion.Instancia.ObtenerValor(tipo);
         Puntuacion.Instancia.Sumar(puntos);
 

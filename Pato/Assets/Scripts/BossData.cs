@@ -25,6 +25,11 @@ public class BossData : ScriptableObject
     [Tooltip("Velocidad (unidades por segundo) a la que se va al ser derrotado. Cuanto menor, más lento.")]
     public float velocidadDerrota = 0.5f;
 
+    [Header("Sonido")]
+    [Tooltip("Efecto de sonido que hace el boss durante su animación de derrota.")]
+    public AudioClip sonidoDerrota;
+    [Range(0f, 1f)] public float volumenSonidoDerrota = 1f;
+
     [Header("Salida")]
     // Casilla de salida por defecto: al asignar este boss a un nivel se propone esta casilla
     // (la real se elige en el nivel) y el editor del movimiento la usa como referencia para dibujar.

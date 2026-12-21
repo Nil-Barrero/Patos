@@ -363,6 +363,8 @@ public class EditorNiveles : EditorWindow
         b.vidas = Mathf.Max(1, EditorGUILayout.IntField("Vidas (disparos para derrotarlo)", b.vidas));
         b.puntos = Mathf.Max(0, EditorGUILayout.IntField("Puntos al derrotarlo", b.puntos));
         b.velocidadDerrota = EditorGUILayout.Slider("Velocidad al irse (derrota)", b.velocidadDerrota, 0.1f, 5f);
+        b.sonidoDerrota = (AudioClip)EditorGUILayout.ObjectField("Sonido de derrota", b.sonidoDerrota, typeof(AudioClip), false);
+        b.volumenSonidoDerrota = EditorGUILayout.Slider("Volumen del sonido de derrota", b.volumenSonidoDerrota, 0f, 1f);
 
         DibujarMovimientoDelBoss(b);
 

@@ -26,6 +26,8 @@ public class Disparo : MonoBehaviour
         if (camara == null) camara = Camera.main;
         if (camara == null) return;
 
+        AudioManager.SonarDisparo();
+
         Vector2 posicion = camara.ScreenToWorldPoint(Input.mousePosition);
         Collider2D[] impactos = Physics2D.OverlapPointAll(posicion, capasDisparables);
 

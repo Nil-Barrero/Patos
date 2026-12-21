@@ -81,6 +81,8 @@ public class Incremental : MonoBehaviour, IDisparable
 
     public void RecibirDisparo()
     {
+        AudioManager.SonarInterfaz();
+
         if (!PuedeComprar()) return;
         if (!Dinero.Instancia.Gastar(CosteActual)) // No hay dinero suficiente
         {

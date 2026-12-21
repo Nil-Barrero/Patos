@@ -54,6 +54,7 @@ public class Boss : MonoBehaviour, IDisparable
         AplicarFlip();
         AplicarCapa();
         ColocarJustoDebajoDePantalla();
+        AudioManager.MusicaBossAparece(); // Empieza la música del boss
     }
 
     // El boss nace con el borde superior de su sprite justo por debajo del borde inferior de la pantalla,
@@ -214,8 +215,15 @@ public class Boss : MonoBehaviour, IDisparable
         vidas--;
         AlCambiarVidas?.Invoke();
 
-        if (vidas > 0) AlRecibirImpacto();
-        else Derrotar();
+        if (vidas > 0)
+        {
+            AudioManager.SonarGolpeBoss();
+            AlRecibirImpacto();
+        }
+        else
+        {
+            Derrotar();
+        }
     }
 
     private void Derrotar()
@@ -229,6 +237,9 @@ public class Boss : MonoBehaviour, IDisparable
 
         if (TiempoRonda.Instancia != null) TiempoRonda.Instancia.Pausar(); // El tiempo se detiene
         Mejoras.Instancia.MarcarBossDerrotado(datos);
+
+        AudioManager.MusicaBossDerrotado(); // La música se apaga con fundido
+        AudioManager.SonarEfecto(datos.sonidoDerrota, datos.volumenSonidoDerrota); // Sonido durante la animación de derrota
 
         int puntos = Mathf.Max(0, datos.puntos);
         Puntuacion.Instancia.Sumar(puntos);

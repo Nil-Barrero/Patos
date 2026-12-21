@@ -32,6 +32,7 @@ public class BotonCambiarEscena : MonoBehaviour, IDisparable
     public void RecibirDisparo()
     {
         if (bloquearDuranteRonda && TiempoRonda.Instancia != null && TiempoRonda.Instancia.Activa) return;
+        AudioManager.SonarInterfaz();
         SceneManager.LoadScene(nombreEscena);
     }
 }
