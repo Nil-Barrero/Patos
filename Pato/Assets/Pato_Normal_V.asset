@@ -18,7 +18,7 @@ MonoBehaviour:
   patron: 1
   direccion: 1
   desapareceAlFinal: 0
-  amplitud: 0.4
+  amplitud: 0.35
   velocidad: 0.3
   tiempoEnPantalla: 4
   capaSorting: 

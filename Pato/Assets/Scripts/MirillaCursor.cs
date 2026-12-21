@@ -19,6 +19,8 @@ public class MirillaCursor : MonoBehaviour
     [Tooltip("Vacío = Default.")]
     [SerializeField] private string capaSorting = "";
     [SerializeField] private int ordenSorting = 32000;
+    [Tooltip("Opacidad de la mirilla justo al disparar. Durante la recarga sube hasta 1.")]
+    [Range(0f, 1f)][SerializeField] private float opacidadMinima = 0.25f;
 
     [Header("Modo Cursor del sistema: se dibuja siempre por encima de la UI")]
     [Tooltip("En la importación de la imagen, Texture Type tiene que ser 'Cursor'. Tamaño recomendado: 32x32 hasta 128x128.")]
@@ -93,6 +95,11 @@ public class MirillaCursor : MonoBehaviour
 
         if (cam == null) cam = Camera.main; // Cada escena tiene su cámara
         if (cam == null) { sr.enabled = false; return; }
+
+        // La mirilla se vuelve casi transparente al disparar y recupera su opacidad durante la recarga.
+        Color color = sr.color;
+        color.a = Mathf.Lerp(opacidadMinima, 1f, Disparo.ProgresoRecarga);
+        sr.color = color;
 
         Vector3 pantalla = Input.mousePosition;
         bool dentro = pantalla.x >= 0f && pantalla.y >= 0f && pantalla.x <= Screen.width && pantalla.y <= Screen.height;

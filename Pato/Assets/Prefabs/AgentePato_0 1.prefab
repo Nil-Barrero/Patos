@@ -94,7 +94,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   velocidadVertical: 10
-  velocidadMovimiento: 0.6
+  spriteDano: {fileID: 0}
+  colorDano: {r: 1, g: 0.2, b: 0.2, a: 1}
+  duracionDano: 1
+  velocidadMovimiento: 0.8
   pausaEntrePasos: 0.1
   duracionVoltereta: 0.8
   alturaVoltereta: 0.12

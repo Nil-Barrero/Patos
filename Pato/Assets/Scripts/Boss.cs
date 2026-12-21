@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // Boss: un pato especial con vidas (cada disparo le quita una). Esta clase tiene lo común a todos los bosses:
 //   - Sube desde abajo hasta su casilla y se queda activo mientras tenga vidas y siga el tiempo de la ronda.
@@ -16,6 +17,14 @@ public class Boss : MonoBehaviour, IDisparable
 
     [SerializeField] protected float velocidadVertical = 4f; // Subida, retirada y descenso (unidades/segundo)
 
+    [Header("Efecto de daño")]
+    [Tooltip("Sprite que se pone rojo al perder una vida. Vacío = el sprite principal del boss " +
+             "(en Boss_1, el que esté en 'Sprite Giro').")]
+    public SpriteRenderer spriteDano;
+    public Color colorDano = new Color(1f, 0.2f, 0.2f);
+    [Tooltip("Segundos que se queda rojo tras perder una vida.")]
+    public float duracionDano = 1f;
+
     protected BossData datos;
     protected Vector2 inicio;           // Casilla de salida (coordenadas de pantalla 0-1)
     protected Camera cam;
@@ -24,6 +33,9 @@ public class Boss : MonoBehaviour, IDisparable
     protected Quaternion rotacionBase;  // Rotación con la que nace (a la que vuelve tras girar)
 
     private Collider2D col;
+    private SpriteRenderer[] spritesDano;
+    private Color[] coloresOriginales;
+    private float restoDano;
     private NivelData nivel;
     private int ordenFila;      // Orden en la capa que le da la fila en la que está ahora
     private int vidas;
@@ -77,14 +89,28 @@ public class Boss : MonoBehaviour, IDisparable
 
     private void AplicarCapa()
     {
-        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
+        // Afecta a todo el prefab (sprite, palo, lo que lleve), sea del tipo de renderer que sea.
+        int orden = datos.ordenEnCapa + ordenFila; // Prefab + extra del boss + orden de la fila
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
         {
-            if (!string.IsNullOrEmpty(datos.capaSorting)) sr.sortingLayerName = datos.capaSorting;
-            sr.sortingOrder += datos.ordenEnCapa + ordenFila; // Prefab + extra del boss + orden de la fila
+            if (!string.IsNullOrEmpty(datos.capaSorting)) r.sortingLayerName = datos.capaSorting;
+            r.sortingOrder += orden;
+        }
+        foreach (SortingGroup g in GetComponentsInChildren<SortingGroup>(true))
+        {
+            if (!string.IsNullOrEmpty(datos.capaSorting)) g.sortingLayerName = datos.capaSorting;
+            g.sortingOrder += orden;
         }
     }
 
     // ---------- Para los bosses concretos ----------
+
+    // Sprites que se ponen rojos al perder una vida. Se puede sobrescribir en cada boss.
+    protected virtual SpriteRenderer[] SpritesDeDano()
+    {
+        if (spriteDano != null) return new[] { spriteDano };
+        return GetComponentsInChildren<SpriteRenderer>();
+    }
 
     // Se llama una vez, cuando el boss termina de subir y pasa a estar activo.
     protected virtual void AlActivarse() { }
@@ -132,9 +158,43 @@ public class Boss : MonoBehaviour, IDisparable
         int diferencia = nuevo - ordenFila;
         if (diferencia == 0) return;
 
-        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true))
-            sr.sortingOrder += diferencia;
+        // Todo el prefab cambia de plano: sprites, palo, agujeros de bala y los SortingGroup que haya.
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+            r.sortingOrder += diferencia;
+        foreach (SortingGroup g in GetComponentsInChildren<SortingGroup>(true))
+            g.sortingOrder += diferencia;
         ordenFila = nuevo;
+    }
+
+    // El sprite se pone rojo y, pasado el tiempo, vuelve a su color. Si le dan otra vez estando rojo, el tiempo se reinicia.
+    private void IniciarDano()
+    {
+        if (restoDano <= 0f) // No estaba en rojo: se guardan los colores normales
+        {
+            spritesDano = SpritesDeDano();
+            coloresOriginales = new Color[spritesDano.Length];
+            for (int i = 0; i < spritesDano.Length; i++) coloresOriginales[i] = spritesDano[i].color;
+        }
+
+        for (int i = 0; i < spritesDano.Length; i++)
+        {
+            if (spritesDano[i] == null) continue;
+            Color rojo = colorDano;
+            rojo.a = coloresOriginales[i].a; // Se respeta la transparencia
+            spritesDano[i].color = rojo;
+        }
+        restoDano = duracionDano;
+    }
+
+    private void ActualizarDano()
+    {
+        if (restoDano <= 0f) return;
+
+        restoDano -= Time.deltaTime;
+        if (restoDano > 0f) return;
+
+        for (int i = 0; i < spritesDano.Length; i++)
+            if (spritesDano[i] != null) spritesDano[i].color = coloresOriginales[i];
     }
 
     // Coloca el boss en una posición de pantalla (coordenadas 0-1, el 0 abajo a la izquierda).
@@ -167,6 +227,8 @@ public class Boss : MonoBehaviour, IDisparable
     protected virtual void Update()
     {
         if (datos == null) return;
+
+        ActualizarDano();
 
         // Se acabó el tiempo de la ronda con el boss vivo: se retira.
         if ((estado == Estado.Subiendo || estado == Estado.Activo) &&
@@ -214,6 +276,7 @@ public class Boss : MonoBehaviour, IDisparable
 
         vidas--;
         AlCambiarVidas?.Invoke();
+        IniciarDano(); // El sprite se pone rojo
 
         if (vidas > 0)
         {

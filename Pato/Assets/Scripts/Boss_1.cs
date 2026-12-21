@@ -64,6 +64,13 @@ public class Boss_1 : Boss
         rotacionLocalBase = ObjetivoGiro.localRotation;
     }
 
+    // Se pone rojo el sprite que da la voltereta (el palo no).
+    protected override SpriteRenderer[] SpritesDeDano()
+    {
+        if (spriteDano == null && spriteGiro != null) return spriteGiro.GetComponentsInChildren<SpriteRenderer>();
+        return base.SpritesDeDano();
+    }
+
     protected override void Enderezar()
     {
         base.Enderezar();

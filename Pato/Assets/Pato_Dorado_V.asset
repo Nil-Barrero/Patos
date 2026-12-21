@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7500ddedb3ad402409f7a18c44a717a7, type: 3}
-  m_Name: Pato_Dorado_HI 1
+  m_Name: Pato_Dorado_V
   m_EditorClassIdentifier: 
-  nombre: Pato_Dorado_HI 1
+  nombre: Pato_Dorado_V
   prefab: {fileID: 985776677143129032, guid: c54e4e6079ca80a4cae8fb415b1529bf, type: 3}
   flipSprite: 1
   patron: 1

@@ -909,8 +909,24 @@ PrefabInstance:
       value: Audio
       objectReference: {fileID: 0}
     - target: {fileID: 7062157504002607514, guid: 3d12e0728d6eb5a4697aa44666e38f45, type: 3}
+      propertyPath: recarga.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0d15af06f2124d84a9aeae94f53878de, type: 3}
+    - target: {fileID: 7062157504002607514, guid: 3d12e0728d6eb5a4697aa44666e38f45, type: 3}
       propertyPath: volumenMusica
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7062157504002607514, guid: 3d12e0728d6eb5a4697aa44666e38f45, type: 3}
+      propertyPath: disparo.volumen
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7062157504002607514, guid: 3d12e0728d6eb5a4697aa44666e38f45, type: 3}
+      propertyPath: recarga.volumen
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7062157504002607514, guid: 3d12e0728d6eb5a4697aa44666e38f45, type: 3}
+      propertyPath: golpeInterfaz.volumen
+      value: 0.1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1093,6 +1109,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7288712186775123853, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723417465005967417, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
+      propertyPath: tiempoRecarga
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723417465005967417, guid: 7fa9d100249ff5e48acd0b557b5dcf08, type: 3}
+      propertyPath: sonidoRecargaAlFinal
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
