@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nombre: Boss_1
   nombreMejora: "Espia \xBFPato?"
-  precioMejora: 100
+  precioMejora: 150
   prefab: {fileID: 9145692228203831106, guid: 5b2ea95bf104855418c01abb905edf5f, type: 3}
   flipSprite: 0
   vidas: 5

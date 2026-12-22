@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -60,6 +61,18 @@ public class Incremental : MonoBehaviour, IDisparable
                 if (n != null && n.boss != null) return Mathf.Max(0, n.boss.precioMejora);
             }
             return Mathf.RoundToInt(costeBase + (multiplicadorCoste * Mejoras.Instancia.ObtenerCompras(Id)));
+        }
+    }
+
+    // Textos del Canvas de esta mejora (para que PanelDeslizante los mueva junto a ella).
+    public RectTransform[] ElementosUI
+    {
+        get
+        {
+            List<RectTransform> lista = new List<RectTransform>();
+            if (textoCoste != null) lista.Add(textoCoste.rectTransform);
+            if (textoNombre != null) lista.Add(textoNombre.rectTransform);
+            return lista.ToArray();
         }
     }
 
@@ -145,6 +158,16 @@ public class Incremental : MonoBehaviour, IDisparable
         if (accion != Accion.Boss) return;
 
         bool visible = BossVisible();
+
+        // Con un PanelDeslizante, la mejora del boss entra bajando desde arriba cuando se desbloquea.
+        PanelDeslizante panel = GetComponent<PanelDeslizante>();
+        if (panel != null)
+        {
+            panel.Permitido = visible;
+            return;
+        }
+
+        // Sin PanelDeslizante: simplemente aparece
         if (estabaVisible == visible) return;
         estabaVisible = visible;
 

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6535174772891668133}
   - component: {fileID: 5768338285860290733}
   - component: {fileID: 2548429786361834515}
+  - component: {fileID: 877601785054531405}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -57,7 +58,7 @@ MonoBehaviour:
   - nombre: No quedan patos
     frases:
     - texto: TRAED MAS PATOS
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+      sprite: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
       duracion: 2
   duracionPorDefecto: 3
   pausaEntreDialogos: 3
@@ -81,6 +82,23 @@ MonoBehaviour:
   velocidadVertical: 10
   posX: 0
   altura: 0.95
+--- !u!114 &877601785054531405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3294344179405140772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5efb03a7d54d48945abebc042e76d7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  salirPor: 1
+  duracion: 0.6
+  seguirLaRonda: 1
+  elementosUI: []
+  desactivarMientrasSeVa: []
 --- !u!1 &3963990430163910751
 GameObject:
   m_ObjectHideFlags: 0
