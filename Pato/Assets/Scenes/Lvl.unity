@@ -296,6 +296,10 @@ PrefabInstance:
       value: Te matare
       objectReference: {fileID: 0}
     - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: dialogos.Array.data[1].frases.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -313,11 +317,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: dialogos.Array.data[0].frases.Array.data[1].texto
-      value: "\xBFVienes a por..."
+      value: "\xBFQue te estaba diciendo?"
       objectReference: {fileID: 0}
     - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: dialogos.Array.data[0].frases.Array.data[2].texto
-      value: MAS PATOS?!
+      value: 'A, si...
+
+'
       objectReference: {fileID: 0}
     - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: dialogos.Array.data[0].frases.Array.data[3].texto
@@ -388,6 +394,14 @@ PrefabInstance:
       value: "Pero por si acaso trae m\xE1s patos"
       objectReference: {fileID: 0}
     - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[1].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[2].sprite
+      value: 
+      objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: dialogos.Array.data[0].frases.Array.data[3].sprite
       value: 
       objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
@@ -455,6 +469,14 @@ PrefabInstance:
       propertyPath: dialogos.Array.data[3].frases.Array.data[5].sprite
       value: 
       objectReference: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[1].duracion
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
+      propertyPath: dialogos.Array.data[0].frases.Array.data[2].duracion
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5768338285860290733, guid: 083a612b42c1a624da7c6674a1d9e7b6, type: 3}
       propertyPath: dialogos.Array.data[1].frases.Array.data[0].duracion
       value: 4

@@ -49,10 +49,12 @@ public class PanelDeslizante : MonoBehaviour
     private int alturaAplicada = -1;
     private bool? asentadoAplicado;
     private bool inicializado;
+    private PersonajeFinRonda personajeFinal;
 
     private void Awake()
     {
         col = GetComponent<Collider2D>();
+        personajeFinal = GetComponent<PersonajeFinRonda>();
         posicionOriginal = transform.position;
 
         if (elementosUI != null)
@@ -94,6 +96,13 @@ public class PanelDeslizante : MonoBehaviour
 
     private void Update()
     {
+        // El personaje que sale al final de la ronda controla su propio movimiento y su diálogo: aquí no pinta nada.
+        if (personajeFinal != null && personajeFinal.activo)
+        {
+            enabled = false;
+            return;
+        }
+
         if (!inicializado)
         {
             // Se hace aquí y no en Awake/Start para que los demás scripts ya hayan dicho si está permitido.

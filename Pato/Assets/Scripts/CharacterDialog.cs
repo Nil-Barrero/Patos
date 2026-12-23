@@ -310,10 +310,12 @@ public class CharacterDialog : MonoBehaviour, IDisparable
     }
 
     // ---------- API pública ----------
-    public void Comenzar()
+    // Devuelve false si no ha podido empezar (por ejemplo, porque el componente está desactivado).
+    public bool Comenzar()
     {
         AsegurarEstado();
         if (rutina == null && isActiveAndEnabled) rutina = StartCoroutine(Rutina());
+        return rutina != null;
     }
 
     public void SaltarFrase() => avanzar = true;
