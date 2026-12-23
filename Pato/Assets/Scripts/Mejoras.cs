@@ -26,6 +26,12 @@ public class Mejoras : MonoBehaviour
     // Se dispara cuando cambia cualquier dato de mejoras (para refrescar la UI).
     public event Action AlCambiar;
 
+    public const int MaximoMirillas = 3;
+
+    // Mirillas automáticas compradas (las que se pueden colocar en cada ronda).
+    public int MirillasAutomaticas => Mathf.Min(
+        ObtenerCompras(Incremental.Accion.MirillaAutomatica.ToString()), MaximoMirillas);
+
     public int PatosExtra { get; private set; }
     public float SegundosExtra { get; private set; }
 

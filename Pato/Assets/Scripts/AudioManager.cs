@@ -40,6 +40,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private Sonido golpeBoss;
     [Tooltip("Recarga del disparo: suena al disparar (o al acabar la recarga, según el ajuste de Disparo).")]
     [SerializeField] private Sonido recarga;
+    [Tooltip("Cuando una mirilla automática termina de recargar.")]
+    [SerializeField] private Sonido mirillaLista;
     [Range(0f, 1f)][SerializeField] private float volumenEfectos = 1f;
 
     [Header("Música (se repite en bucle)")]
@@ -90,6 +92,8 @@ public class AudioManager : MonoBehaviour
     public static void SonarGolpePato() { if (Instancia != null) Instancia.Reproducir(Instancia.golpePato); }
     public static void SonarInterfaz() { if (Instancia != null) Instancia.Reproducir(Instancia.golpeInterfaz); }
     public static void SonarGolpeBoss() { if (Instancia != null) Instancia.Reproducir(Instancia.golpeBoss); }
+
+    public static void SonarMirillaLista() { if (Instancia != null) Instancia.Reproducir(Instancia.mirillaLista); }
 
     // Con retraso > 0 suena pasado ese tiempo (se hace desde aquí porque este objeto no se destruye al cambiar de escena).
     public static void SonarRecarga(float retraso = 0f)

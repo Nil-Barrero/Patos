@@ -13,7 +13,8 @@ public class Incremental : MonoBehaviour, IDisparable
         MasTiempo = 3,          // +segundosPorMejora a la duración del nivel
         MasDineroPorPunto = 4,  // +cuaksPorPuntoPorMejora Cuaks por cada punto (con un máximo de compras)
         MasPatosNivel = 5,      // +patosPorMejora patos más en el nivel
-        Boss = 6                // Desbloquea el boss del nivel. Solo aparece cuando ya se tienen todos los patos
+        Boss = 6,               // Desbloquea el boss del nivel. Solo aparece cuando ya se tienen todos los patos
+        MirillaAutomatica = 7   // +1 mirilla que se coloca con click derecho y dispara sola (máximo 3)
     }
 
     [SerializeField] private Accion accion = Accion.MasTiempo;
@@ -116,6 +117,8 @@ public class Incremental : MonoBehaviour, IDisparable
                 break;
             case Accion.Boss:
                 break; // Se desbloquea al registrar la compra (Id = boss de este nivel)
+            case Accion.MirillaAutomatica:
+                break; // Basta con registrar la compra: MirillasAutomaticas la lee de Mejoras
         }
 
         Mejoras.Instancia.RegistrarCompra(Id); // Sube el coste y refresca los textos
@@ -132,6 +135,9 @@ public class Incremental : MonoBehaviour, IDisparable
 
         if (accion == Accion.MasDineroPorPunto)
             return Mejoras.Instancia.ObtenerCompras(Id) < maximoCompras;
+
+        if (accion == Accion.MirillaAutomatica)
+            return Mejoras.Instancia.ObtenerCompras(Id) < Mejoras.MaximoMirillas;
 
         if (n == null) return true;
 
@@ -201,6 +207,7 @@ public class Incremental : MonoBehaviour, IDisparable
             case Accion.MasDineroPorPunto: return "+" + cuaksPorPuntoPorMejora.ToString("0.##") + " Cuaks por punto";
             case Accion.MasPatosNivel: return "+" + patosPorMejora + (patosPorMejora == 1 ? " pato" : " patos");
             case Accion.Boss: return "¡" + NombreBoss() + " desbloqueado!";
+            case Accion.MirillaAutomatica: return "+1 mirilla automática";
             default: return "";
         }
     }

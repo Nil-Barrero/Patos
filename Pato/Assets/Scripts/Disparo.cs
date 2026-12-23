@@ -48,10 +48,27 @@ public class Disparo : MonoBehaviour
         AudioManager.SonarRecarga(sonidoRecargaAlFinal ? duracionRecarga : 0f);
 
         Vector2 posicion = camara.ScreenToWorldPoint(Input.mousePosition);
-        Collider2D[] impactos = Physics2D.OverlapPointAll(posicion, capasDisparables);
+        IDisparable elegido = BuscarObjetivo(posicion, capasDisparables, out Collider2D colisionElegida);
+
+        if (elegido == null) return;
+
+        elegido.RecibirDisparo();
+
+        // Agujero de bala en el punto del impacto (los patos y el boss se lo llevan consigo)
+        if (FeedbackDisparo.Instancia != null && colisionElegida != null)
+        {
+            bool esPato = colisionElegida.GetComponent<Pato>() != null || colisionElegida.GetComponent<Boss>() != null;
+            FeedbackDisparo.Instancia.AgujeroDeBala(posicion, colisionElegida.transform, esPato);
+        }
+    }
+
+    // Lo que recibiría un disparo en ese punto (lo que se ve más delante). Lo usan también las mirillas automáticas.
+    public static IDisparable BuscarObjetivo(Vector2 posicion, LayerMask capas, out Collider2D colisionElegida)
+    {
+        Collider2D[] impactos = Physics2D.OverlapPointAll(posicion, capas);
 
         IDisparable elegido = null;
-        Collider2D colisionElegida = null;
+        colisionElegida = null;
         int mejorCapa = int.MinValue, mejorOrden = int.MinValue;
         bool mejorEsObstaculo = false;
 
@@ -83,15 +100,6 @@ public class Disparo : MonoBehaviour
             }
         }
 
-        if (elegido == null) return;
-
-        elegido.RecibirDisparo();
-
-        // Agujero de bala en el punto del impacto (los patos y el boss se lo llevan consigo)
-        if (FeedbackDisparo.Instancia != null && colisionElegida != null)
-        {
-            bool esPato = colisionElegida.GetComponent<Pato>() != null || colisionElegida.GetComponent<Boss>() != null;
-            FeedbackDisparo.Instancia.AgujeroDeBala(posicion, colisionElegida.transform, esPato);
-        }
+        return elegido;
     }
 }
