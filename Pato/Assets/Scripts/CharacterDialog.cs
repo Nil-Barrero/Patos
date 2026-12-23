@@ -132,6 +132,9 @@ public class CharacterDialog : MonoBehaviour, IDisparable
         // El progreso ya está guardado en 'estado' (se actualiza en cada frase).
         StopAllCoroutines();
         rutina = null;
+
+        // Al irse el personaje (o cambiar de escena) se ocultan la caja del diálogo y su texto del Canvas.
+        if (gameObject.scene.isLoaded) MostrarGlobo(false);
     }
 
     // Espera un frame para que quien instancia al personaje pueda configurarlo

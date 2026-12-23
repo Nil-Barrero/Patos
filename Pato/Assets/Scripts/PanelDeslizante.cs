@@ -7,6 +7,7 @@ using UnityEngine;
 //   - Las mejoras salen por ARRIBA y el personaje por ABAJO.
 //   - Mientras no está en su sitio no se le puede disparar.
 //   - Los textos del Canvas que se mueven con él se mueven a la vez, sincronizados.
+//   - Si tiene un CharacterDialog, deja de hablar al irse y retoma al volver (con el diálogo 0 si dejó uno a medias).
 //
 // El Canvas tiene que ser de tipo Screen Space (Overlay o Camera).
 public class PanelDeslizante : MonoBehaviour
@@ -24,8 +25,8 @@ public class PanelDeslizante : MonoBehaviour
     [Tooltip("Textos e imágenes del Canvas. Los textos de una mejora (coste y nombre) se añaden solos.\n" +
              "El texto de un diálogo que usa TextoSobreCaja NO hace falta: ya sigue a su caja.")]
     [SerializeField] private RectTransform[] elementosUI;
-    [Tooltip("Scripts que se desactivan mientras el objeto no está en su sitio. " +
-             "Por ejemplo CharacterDialog: el personaje deja de hablar al irse y retoma al volver.")]
+    [Tooltip("Otros scripts que se desactivan mientras el objeto no está en su sitio. " +
+             "El CharacterDialog del propio objeto no hace falta ponerlo: se añade solo.")]
     [SerializeField] private Behaviour[] desactivarMientrasSeVa;
 
     // Otros scripts pueden impedir que se muestre (por ejemplo, la mejora del boss hasta que se desbloquea).
@@ -40,9 +41,13 @@ public class PanelDeslizante : MonoBehaviour
     private readonly List<RectTransform> uis = new List<RectTransform>();
     private readonly List<Vector2> anchoradasOriginales = new List<Vector2>();
     private readonly List<Canvas> canvases = new List<Canvas>();
+    private readonly List<Behaviour> pausables = new List<Behaviour>();
 
     private float distanciaViewport; // Cuánto hay que desplazarse (fracción de pantalla) para salir del todo
     private float progreso;          // 0 = en su sitio, 1 = fuera de la pantalla
+    private float progresoAplicado = -1f;
+    private int alturaAplicada = -1;
+    private bool? asentadoAplicado;
     private bool inicializado;
 
     private void Awake()
@@ -56,6 +61,12 @@ public class PanelDeslizante : MonoBehaviour
         Incremental mejora = GetComponent<Incremental>();
         if (mejora != null)
             foreach (RectTransform r in mejora.ElementosUI) AnadirUI(r);
+
+        if (desactivarMientrasSeVa != null)
+            foreach (Behaviour b in desactivarMientrasSeVa) AnadirPausable(b);
+
+        // El personaje deja de hablar mientras no está en su sitio
+        AnadirPausable(GetComponentInChildren<CharacterDialog>());
     }
 
     private void AnadirUI(RectTransform r)
@@ -68,6 +79,11 @@ public class PanelDeslizante : MonoBehaviour
         uis.Add(r);
         anchoradasOriginales.Add(r.anchoredPosition);
         canvases.Add(canvas.rootCanvas);
+    }
+
+    private void AnadirPausable(Behaviour b)
+    {
+        if (b != null && !pausables.Contains(b)) pausables.Add(b);
     }
 
     private bool ObjetivoVisible()
@@ -91,14 +107,24 @@ public class PanelDeslizante : MonoBehaviour
 
         float objetivo = ObjetivoVisible() ? 0f : 1f;
         progreso = Mathf.MoveTowards(progreso, objetivo, Time.deltaTime / Mathf.Max(0.01f, duracion));
-        Aplicar();
+
+        // Solo se recoloca si algo ha cambiado (quieto no cuesta nada)
+        if (progreso != progresoAplicado || Screen.height != alturaAplicada)
+        {
+            Aplicar();
+            progresoAplicado = progreso;
+            alturaAplicada = Screen.height;
+        }
 
         // Solo está activo cuando ya ha llegado a su sitio
         bool asentado = ObjetivoVisible() && progreso <= 0f;
-        if (col != null) col.enabled = asentado;
-        if (desactivarMientrasSeVa != null)
-            foreach (Behaviour b in desactivarMientrasSeVa)
+        if (asentado != asentadoAplicado)
+        {
+            asentadoAplicado = asentado;
+            if (col != null) col.enabled = asentado;
+            foreach (Behaviour b in pausables)
                 if (b != null) b.enabled = asentado;
+        }
     }
 
     private void Aplicar()
