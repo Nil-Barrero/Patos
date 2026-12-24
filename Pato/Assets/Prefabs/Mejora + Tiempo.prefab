@@ -297,12 +297,12 @@ MonoBehaviour:
   cuaksPorPuntoPorMejora: 0.1
   maximoCompras: 0
   textoCoste: {fileID: 3415614793190578094}
-  formatoCoste: '{0} Cuaks'
+  formatoCoste: '{0} Quacks'
   textoMaximo: MAX
   textoNombre: {fileID: 0}
   formatoNombre: '{0}'
   textoFeedback: +5 Sec
-  textoSinDinero: Te faltan Cuaks
+  textoSinDinero: Te faltan Quacks
 --- !u!23 &1648868870168010156
 MeshRenderer:
   m_ObjectHideFlags: 0

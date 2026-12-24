@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 963392329477007625}
   - component: {fileID: 2627818962018533646}
   m_Layer: 0
-  m_Name: Mejora + Cuaks
+  m_Name: Mejora + Quacks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -244,12 +244,12 @@ MonoBehaviour:
   cuaksPorPuntoPorMejora: 1
   maximoCompras: 4
   textoCoste: {fileID: 4994166029046104576}
-  formatoCoste: '{0} Cuaks'
+  formatoCoste: '{0} Quacks'
   textoMaximo: MAX
   textoNombre: {fileID: 0}
   formatoNombre: '{0}'
-  textoFeedback: +1 Cuak x Punto
-  textoSinDinero: Te faltan Cuaks
+  textoFeedback: +1 Quacks x Punto
+  textoSinDinero: Te faltan Quacks
 --- !u!23 &7540985978771774270
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -315,7 +315,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "      +1 \n  Cuak"
+  m_text: "      +1 \n  Quacks"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

@@ -101,12 +101,20 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 2014638225031516551, guid: a922df7291c2166409346875f56ae898, type: 3}
+      propertyPath: formatoCoste
+      value: '{0} Quacks'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2014638225031516551, guid: a922df7291c2166409346875f56ae898, type: 3}
       propertyPath: maximoCompras
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2014638225031516551, guid: a922df7291c2166409346875f56ae898, type: 3}
       propertyPath: textoFeedback
       value: +1 Mirilla
+      objectReference: {fileID: 0}
+    - target: {fileID: 2014638225031516551, guid: a922df7291c2166409346875f56ae898, type: 3}
+      propertyPath: textoSinDinero
+      value: Te faltan Quacks
       objectReference: {fileID: 0}
     - target: {fileID: 2014638225031516551, guid: a922df7291c2166409346875f56ae898, type: 3}
       propertyPath: multiplicadorCoste
