@@ -49,6 +49,7 @@ MonoBehaviour:
   escala: 1
   capaSorting: 
   ordenSorting: 32000
-  texturaCursor: {fileID: 2800000, guid: c9193ffb2ea7a104facc7609d4ba4314, type: 3}
+  opacidadMinima: 0.25
+  texturaCursor: {fileID: 2800000, guid: cac197621f4d29a4a8294c707bea19fd, type: 3}
   hotspotEnElCentro: 1
   hotspot: {x: 0, y: 0}
