@@ -2557,7 +2557,7 @@ PrefabInstance:
     - target: {fileID: 9083648759507809041, guid: 5ba24daae2b09fe44b6671e56e8b00ec, type: 3}
       propertyPath: mirilla
       value: 
-      objectReference: {fileID: 771617645681316550, guid: cac197621f4d29a4a8294c707bea19fd, type: 3}
+      objectReference: {fileID: -1075726664929394053, guid: cb8605f1e39b11445bf9a2e5a545486c, type: 3}
     - target: {fileID: 9083648759507809041, guid: 5ba24daae2b09fe44b6671e56e8b00ec, type: 3}
       propertyPath: tiempoRecarga
       value: 2
