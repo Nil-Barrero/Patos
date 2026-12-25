@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6535174772891668133}
   - component: {fileID: 5768338285860290733}
+  - component: {fileID: 2548429786361834515}
+  - component: {fileID: 877601785054531405}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -53,79 +55,51 @@ MonoBehaviour:
   imagen: {fileID: 0}
   spriteInicial: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
   dialogos:
-  - nombre: Hola, has vuelto
+  - nombre: No quedan patos
     frases:
-    - texto: Hola, has vuelto
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-    - texto: "\xBFVienes a por..."
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-    - texto: MAS PATOS?!
+    - texto: TRAED MAS PATOS
       sprite: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
-      duracion: 4
-    - texto: Como te decia...
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-  - nombre: Necesito Patos
-    frases:
-    - texto: "NECESITO M\xC1S PATOS"
-      sprite: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
-      duracion: 4
-    - texto: "TRAED M\xC1S PATOS"
-      sprite: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
-      duracion: 4
-    - texto: Porfabor
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-  - nombre: Esto me recuerda a un Pato
-    frases:
-    - texto: Sabes algo...
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-    - texto: Esto me recuerda un puzle...
-      sprite: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
-      duracion: 4
-    - texto: "Dice as\xED..."
-      sprite: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
-      duracion: 4
-    - texto: "Si en una sala hay 2 patos y llegan 5 m\xE1s \xBFCuantos patos hay?"
-      sprite: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
-      duracion: 4
-    - texto: La respuesta es...
-      sprite: {fileID: 7741239562832769289, guid: 789133090af325540a57813f3e0f6b62, type: 3}
-      duracion: 4
-    - texto: NO LOS SUFICIENTES
-      sprite: {fileID: 4734412940513996194, guid: f83cdc3354b7a7146a298498b9211909, type: 3}
-      duracion: 4
-    - texto: Obiamente
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-  - nombre: Te matare
-    frases:
-    - texto: "Si no hay m\xE1s patos pronto..."
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-    - texto: Te matare
-      sprite: {fileID: -2573694337256866539, guid: 9adf72e4c3c37d04fb56fca66502073a, type: 3}
-      duracion: 4
-    - texto: 'Na es broma... '
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-    - texto: "\xBFO no lo es?"
-      sprite: {fileID: -2573694337256866539, guid: 9adf72e4c3c37d04fb56fca66502073a, type: 3}
-      duracion: 4
-    - texto: 'Si lo es... '
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
-    - texto: "Pero por si acaso trae m\xE1s patos"
-      sprite: {fileID: -3223132240453028108, guid: ce4fbbb810c9d454a848d4ffc9cad0ff, type: 3}
-      duracion: 4
+      duracion: 2
   duracionPorDefecto: 3
   pausaEntreDialogos: 3
   decirDialogo0AlRetomar: 1
   avanzarAutomaticamente: 1
   avanzarAlDisparar: 0
+  terminarTrasUnDialogo: 0
+--- !u!114 &2548429786361834515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3294344179405140772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b054692c8a6cfe046b7d94c6f816ec7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activo: 1
+  velocidadVertical: 10
+  posX: 0
+  altura: 0.95
+  tiempoMaximoHablando: 60
+--- !u!114 &877601785054531405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3294344179405140772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5efb03a7d54d48945abebc042e76d7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  salirPor: 1
+  duracion: 0.6
+  seguirLaRonda: 1
+  elementosUI: []
+  desactivarMientrasSeVa: []
 --- !u!1 &3963990430163910751
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,6 +286,7 @@ GameObject:
   - component: {fileID: 5036666341433372438}
   - component: {fileID: 8813363590068206748}
   - component: {fileID: 379493205478986094}
+  - component: {fileID: 3577602749918208699}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -335,8 +310,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 761.55, y: 18.7}
-  m_SizeDelta: {x: 359.8, y: 185.6}
+  m_AnchoredPosition: {x: 308.2315, y: 15.8604}
+  m_SizeDelta: {x: 129.2631, y: 66.6794}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8813363590068206748
 CanvasRenderer:
@@ -393,8 +368,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 15
+  m_fontSizeBase: 15
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -437,6 +412,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3577602749918208699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913049269954333627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32a68a84d2b7b474d908038b4c7d766b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  caja: {fileID: 6116793141050925327}
+  camaraMundo: {fileID: 0}
+  margen: {x: 0, y: 0}
 --- !u!1 &8463321269471775983
 GameObject:
   m_ObjectHideFlags: 0
@@ -511,7 +501,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}

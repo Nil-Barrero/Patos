@@ -26,6 +26,12 @@ public class Mejoras : MonoBehaviour
     // Se dispara cuando cambia cualquier dato de mejoras (para refrescar la UI).
     public event Action AlCambiar;
 
+    public const int MaximoMirillas = 3;
+
+    // Mirillas automáticas compradas (las que se pueden colocar en cada ronda).
+    public int MirillasAutomaticas => Mathf.Min(
+        ObtenerCompras(Incremental.Accion.MirillaAutomatica.ToString()), MaximoMirillas);
+
     public int PatosExtra { get; private set; }
     public float SegundosExtra { get; private set; }
 
@@ -33,6 +39,7 @@ public class Mejoras : MonoBehaviour
     public NivelData NivelActual { get; private set; }
 
     private readonly Dictionary<string, int> compras = new Dictionary<string, int>();
+    private readonly HashSet<string> bossesDerrotados = new HashSet<string>();
 
     // Patos que aparecerán en el nivel (sin pasarse de los que tiene el nivel).
     public int PatosTotales
@@ -45,7 +52,37 @@ public class Mejoras : MonoBehaviour
     }
 
     // Duración del nivel en segundos, contando las mejoras de tiempo.
-    public float DuracionTotal => (NivelActual != null ? NivelActual.duracion : 5f) + SegundosExtra;
+    public float DuracionTotal
+    {
+        get
+        {
+            float d = NivelData.DuracionInicial + SegundosExtra;
+            if (NivelActual != null) d = Mathf.Min(d, NivelActual.duracion); // Tope: duración máxima del nivel
+            return d;
+        }
+    }
+
+    // True si ya no se puede subir más el tiempo de este nivel.
+    public bool TiempoAlMaximo => NivelActual != null && DuracionTotal >= NivelActual.duracion;
+
+    // True si ya se han conseguido todos los patos del nivel (condición para que aparezca la mejora del boss).
+    public bool TodosLosPatos =>
+        NivelActual != null && NivelActual.patosIniciales + PatosExtra >= NivelActual.eventos.Count;
+
+    // Cada nivel tiene su propia compra de boss (así el coste y el desbloqueo no se mezclan entre niveles).
+    public static string IdBoss(NivelData nivel) => nivel != null ? "Boss_" + nivel.name : "Boss";
+
+    public bool BossDesbloqueado(NivelData nivel) => nivel != null && ObtenerCompras(IdBoss(nivel)) > 0;
+
+    // True si ese boss ya ha sido derrotado alguna vez (se mantiene entre rondas y escenas).
+    // Por ahora no se guarda en disco: se pierde al cerrar el juego.
+    public bool BossDerrotado(BossData boss) => boss != null && bossesDerrotados.Contains(boss.name);
+
+    public void MarcarBossDerrotado(BossData boss)
+    {
+        if (boss == null || !bossesDerrotados.Add(boss.name)) return;
+        AlCambiar?.Invoke();
+    }
 
     private void Awake()
     {

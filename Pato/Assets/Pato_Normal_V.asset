@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7500ddedb3ad402409f7a18c44a717a7, type: 3}
+  m_Name: Pato_Normal_V
+  m_EditorClassIdentifier: 
+  nombre: Pato_Normal_V
+  prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
+  flipSprite: 0
+  patron: 1
+  direccion: 1
+  desapareceAlFinal: 0
+  amplitud: 0.35
+  velocidad: 0.3
+  tiempoEnPantalla: 4
+  capaSorting: 
+  ordenEnCapa: 0

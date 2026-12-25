@@ -12,87 +12,147 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7df90c9cf1ab74b449a6147d0c66dc8a, type: 3}
   m_Name: Nivel01
   m_EditorClassIdentifier: 
-  duracion: 5
+  duracion: 40
   patosIniciales: 1
   repetir: 0
   eventos:
-  - tiempo: 0.3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.34473327
-    altura: 0.45645237
-    patron: 2
-    amplitud: 0.1794
-    velocidad: 2
-    tiempoEnPantalla: 4
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 0.3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.7084
-    altura: 0.45645237
-    patron: 2
-    amplitud: 0.1794
-    velocidad: 2
-    tiempoEnPantalla: 4
-    capaSorting: 
-    ordenEnCapa: -1
   - tiempo: 1
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5017182
-    altura: 0.56013745
-    patron: 1
-    amplitud: 0.388
-    velocidad: 2
-    tiempoEnPantalla: 4
-    capaSorting: 
-    ordenEnCapa: -1
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 0
   - tiempo: 2
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5017182
-    altura: 0.5
-    patron: 3
-    amplitud: 0.4
-    velocidad: 4
-    tiempoEnPantalla: 20
-    capaSorting: 
-    ordenEnCapa: 0
+    pato: {fileID: 11400000, guid: dabecd4ac28c8f740808cc22eb23a877, type: 2}
+    fila: 2
+    columna: 1
+  - tiempo: 2
+    pato: {fileID: 11400000, guid: dabecd4ac28c8f740808cc22eb23a877, type: 2}
+    fila: 1
+    columna: 4
   - tiempo: 3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.6316
-    altura: 0.5014
-    patron: 5
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 6
-    capaSorting: 
-    ordenEnCapa: -1
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 1
+    columna: 2
   - tiempo: 3
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.4064
-    altura: 0.5014
-    patron: 5
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 6
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 4.2
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.4409
-    altura: 0.4283
-    patron: 6
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 6
-    capaSorting: 
-    ordenEnCapa: -1
-  - tiempo: 4.2
-    prefab: {fileID: 985776677143129032, guid: fff49baac22b80c418b11e6cf1f54fcf, type: 3}
-    posX: 0.5945
-    altura: 0.4283
-    patron: 6
-    amplitud: 0.147
-    velocidad: 3
-    tiempoEnPantalla: 6
-    capaSorting: 
-    ordenEnCapa: -1
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 3
+    columna: 4
+  - tiempo: 4
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 0
+    columna: 3
+  - tiempo: 4
+    pato: {fileID: 11400000, guid: 138eb4d4b4c0a85499a5aa4306b38afa, type: 2}
+    fila: 4
+    columna: 2
+  - tiempo: 5
+    pato: {fileID: 11400000, guid: dabecd4ac28c8f740808cc22eb23a877, type: 2}
+    fila: 2
+    columna: 3
+  - tiempo: 5
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 4
+    columna: 1
+  - tiempo: 6
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 1
+    columna: 1
+  - tiempo: 7
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 1
+    columna: 3
+  - tiempo: 7
+    pato: {fileID: 11400000, guid: 2771baddcb115894ca8070d56ed5c15f, type: 2}
+    fila: 1
+    columna: 3
+  - tiempo: 8
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 2
+    columna: 2
+  - tiempo: 9
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 1
+  - tiempo: 10
+    pato: {fileID: 11400000, guid: 2771baddcb115894ca8070d56ed5c15f, type: 2}
+    fila: 4
+    columna: 3
+  - tiempo: 11
+    pato: {fileID: 11400000, guid: 2771baddcb115894ca8070d56ed5c15f, type: 2}
+    fila: 0
+    columna: 4
+  - tiempo: 12
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 0
+    columna: 0
+  - tiempo: 13
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 0
+    columna: 1
+  - tiempo: 14
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 0
+    columna: 2
+  - tiempo: 15
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 0
+    columna: 3
+  - tiempo: 16
+    pato: {fileID: 11400000, guid: d656785004a8f5d4781533ee788d2a6d, type: 2}
+    fila: 0
+    columna: 4
+  - tiempo: 17
+    pato: {fileID: 11400000, guid: 138eb4d4b4c0a85499a5aa4306b38afa, type: 2}
+    fila: 2
+    columna: 0
+  - tiempo: 18
+    pato: {fileID: 11400000, guid: 138eb4d4b4c0a85499a5aa4306b38afa, type: 2}
+    fila: 2
+    columna: 4
+  - tiempo: 19
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 5
+    columna: 1
+  - tiempo: 20
+    pato: {fileID: 11400000, guid: dabecd4ac28c8f740808cc22eb23a877, type: 2}
+    fila: 5
+    columna: 3
+  - tiempo: 21
+    pato: {fileID: 11400000, guid: e3b42ed3c16aa5242b2dac76264223c4, type: 2}
+    fila: 4
+    columna: 0
+  - tiempo: 22
+    pato: {fileID: 11400000, guid: 7ac1e08e012b57d409ed05f5f9aaef25, type: 2}
+    fila: 4
+    columna: 4
+  - tiempo: 23
+    pato: {fileID: 11400000, guid: 2c8f0cfcc01a58045a0236109da4c9f7, type: 2}
+    fila: 3
+    columna: 3
+  - tiempo: 24
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 5
+    columna: 0
+  - tiempo: 25
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 4
+    columna: 0
+  - tiempo: 26
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 3
+    columna: 0
+  - tiempo: 27
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 2
+    columna: 0
+  - tiempo: 28
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 1
+    columna: 0
+  - tiempo: 29
+    pato: {fileID: 11400000, guid: e2913ad3dcf2b7f49bc2c0d2d9e9738a, type: 2}
+    fila: 0
+    columna: 0
+  boss: {fileID: 11400000, guid: 36d32b417a230c74d92c9c60490ef3fe, type: 2}
+  bossFila: 3
+  bossColumna: 2
+  ordenPorFila: 0100000000000000fffffffffdfffffffbfffffff9ffffff

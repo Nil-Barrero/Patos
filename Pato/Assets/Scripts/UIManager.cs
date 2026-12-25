@@ -10,20 +10,25 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text textoDucks;
     [SerializeField] private TMP_Text textoTime;
     [SerializeField] private TMP_Text textoCuaks;
+    [Tooltip("Cuaks que da cada punto (mejora de dinero por punto).")]
+    [SerializeField] private TMP_Text textoConversion;
 
     [Header("Formatos ({0} = valor)")]
     [SerializeField] private string formatoDucks = "Ducks: {0}";
     [SerializeField] private string formatoTime = "Time: {0}";
     [SerializeField] private string formatoCuaks = "Cuaks: {0}";
+    [SerializeField] private string formatoConversion = "1p = {0} Cuaks";
     [SerializeField] private bool segundosConDosDigitos = false; // false: 0:5   true: 0:05
 
     private void Start()
     {
         if (Dinero.Instancia != null) Dinero.Instancia.AlCambiar += ActualizarCuaks;
         Mejoras.Instancia.AlCambiar += ActualizarMejoras;
+        if (Puntuacion.Instancia != null) Puntuacion.Instancia.AlCambiarConversion += ActualizarConversion;
 
         ActualizarCuaks();
         ActualizarMejoras();
+        ActualizarConversion();
     }
 
     // Las instancias persistentes sobreviven a la escena, así que hay que desuscribirse
@@ -32,6 +37,7 @@ public class UIManager : MonoBehaviour
     {
         if (Dinero.Instancia != null) Dinero.Instancia.AlCambiar -= ActualizarCuaks;
         if (Mejoras.Existe) Mejoras.Instancia.AlCambiar -= ActualizarMejoras;
+        if (Puntuacion.Instancia != null) Puntuacion.Instancia.AlCambiarConversion -= ActualizarConversion;
     }
 
     private void ActualizarCuaks(int _ = 0)
@@ -39,6 +45,13 @@ public class UIManager : MonoBehaviour
         if (textoCuaks == null) return;
         int cantidad = Dinero.Instancia != null ? Dinero.Instancia.Cantidad : 0;
         textoCuaks.text = string.Format(formatoCuaks, cantidad);
+    }
+
+    private void ActualizarConversion()
+    {
+        if (textoConversion == null) return;
+        float valor = Puntuacion.Instancia != null ? Puntuacion.Instancia.DineroPorPunto : 1f;
+        textoConversion.text = string.Format(formatoConversion, valor.ToString("0.##"));
     }
 
     private void ActualizarMejoras()

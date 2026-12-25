@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7500ddedb3ad402409f7a18c44a717a7, type: 3}
+  m_Name: Pato_Rapido_HI
+  m_EditorClassIdentifier: 
+  nombre: Pato_Rapido_HI
+  prefab: {fileID: 985776677143129032, guid: a4ccf2c2c5b293e41a725b3f3bab66cc, type: 3}
+  flipSprite: 1
+  patron: 0
+  direccion: 1
+  desapareceAlFinal: 1
+  amplitud: 0.3
+  velocidad: 0.6
+  tiempoEnPantalla: 4
+  capaSorting: 
+  ordenEnCapa: 0

@@ -26,9 +26,15 @@ public class Puntuacion : MonoBehaviour
 
     public int ObtenerValor(TipoPato tipo) => puntosPorTipo[(int)tipo];
 
-    public void MejorarValor(TipoPato tipo, int cantidad = 1) => puntosPorTipo[(int)tipo] += cantidad;
+    // Cuaks que se reciben por cada punto al acabar la ronda.
+    public float DineroPorPunto => dineroPorPunto;
+    public event Action AlCambiarConversion;
 
-    public void MejorarConversion(float cantidad) => dineroPorPunto += cantidad;
+    public void MejorarConversion(float cantidad)
+    {
+        dineroPorPunto += cantidad;
+        AlCambiarConversion?.Invoke();
+    }
 
     public void Sumar(int cantidad)
     {
